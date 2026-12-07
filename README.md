@@ -90,8 +90,11 @@ cp -R skills/* ~/.agents/skills/
 | 스킬 | 설명 | 설치 |
 | ---- | ---- | ---- |
 | [intro-video](./skills/intro-video/) | 회사·제품·서비스·기능 소개 영상(내레이션 없는 모션 그래픽 / 한국어 내레이션 영상)을 HyperFrames로 제작. 브리프 계약·브랜드 토큰·사실 기반 한국어 카피·OpenRouter 내레이션과 자막·ElevenLabs 효과음과 배경음악(선택)·스틸 검수와 렌더 승인 게이트를 HyperFrames 공식 워크플로 위에 씌우고, 렌더 결과를 `scripts/verify_mp4.py`로 검증 | `npx skills add douinc/agent-skills@intro-video` |
+| [demo-film](./skills/demo-film/) | 실제 제품 화면으로 한 사건이 여러 자리를 거쳐 가는 시연 영상을 제작. Playwright 여러 자리 동시 촬영(2배 화소, 단조 시계 표시, 가짜 마이크 음성 입력)·Higgsfield 실사 인물 장면과 입모양 맞추기·OpenRouter 내레이션과 현장 음성·Soniox 받아쓰기 확인·장면 목록으로 HyperFrames 조립(확대·포인터·강조·자막)·말소리 빈틈 검사·문서 아카이브 HTML과 Discord 납품까지 | `npx skills add douinc/agent-skills@demo-film` |
 
 `intro-video`는 HyperFrames 스킬(`npx skills add heygen-com/hyperframes`)과 함께 씁니다. 내레이션과 생성 이미지·영상에는 OpenRouter 키가 필요합니다. 이 스킬 전용으로 사용 한도를 건 키를 만들어 macOS 키체인(`security add-generic-password -U -s openrouter -a intro-video -w`)이나 권한 600 키 파일에 두고, `scripts/openrouter_media.py key-check`로 확인합니다(자세한 내용은 `references/openrouter.md` "키"). 효과음·배경음악은 OpenRouter 계정의 ZDR 설정에 자주 막혀서, 스킬이 ElevenLabs 키를 쓸지 먼저 묻습니다. 쓰기로 하면 Sound Effects·Music 권한과 크레딧 한도만 건 전용 키를 만들어 키체인(`security add-generic-password -U -s elevenlabs -a intro-video -w`)이나 권한 600 키 파일에 두고, `scripts/elevenlabs_audio.py key-check`로 확인합니다(자세한 내용은 `references/elevenlabs.md` "키"). 내레이션 없는 그래픽형은 키 없이 만들 수 있습니다. 카피 문체는 `ko-natural`을 기준으로 삼습니다.
+
+`demo-film`은 실제 화면이 나오는 시연 영상용이고, 화면 없이 그래픽만으로 만드는 소개 영상은 `intro-video`가 맡습니다. HyperFrames 스킬, Node 22.6 이상, ffmpeg, Playwright Chromium이 필요합니다. 목소리에는 `OPENROUTER_API_KEY`, 받아쓰기 확인에는 `SONIOX_API_KEY`를 환경 변수로 넣고(파일·명령줄에 남기지 않습니다), 인물 장면에는 Higgsfield MCP가 필요합니다. `assets/demo-app.html`과 예시 촬영·장면 목록으로 키 없이 파이프라인을 시험해 볼 수 있습니다.
 
 ### Agent Engineering
 

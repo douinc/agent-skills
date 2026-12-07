@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 예시 촬영(shoot.example.ts)이 쓰는 작은 앱. 접수 자리에서 요청을 보내면 검토 자리 목록에 뜨고, 검토자가 승인하면 접수 자리에 결과가 뜬다.
+     두 자리는 같은 브라우저의 localStorage 로 이어진다. 실제 제품 대신 파이프라인을 처음 돌려 볼 때만 쓴다. -->
+<html lang="ko"><head><meta charset="utf-8"><title>예시 앱</title>
+<style>
+  body { margin: 0; font-family: "Pretendard", "Noto Sans KR", sans-serif; background: #f4f5f7; color: #16181a; }
+  header { height: 64px; display: flex; align-items: center; padding: 0 32px; background: #fff; border-bottom: 1px solid #e3e5e8; font-weight: 700; font-size: 20px; }
+  main { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  section { background: #fff; border: 1px solid #e3e5e8; border-radius: 14px; padding: 28px; min-height: 360px; }
+  h2 { margin: 0 0 18px; font-size: 22px; }
+  label { display: block; font-size: 15px; color: #555; margin: 14px 0 6px; }
+  input, textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid #cfd3d8; border-radius: 10px; }
+  button { margin-top: 20px; font: inherit; font-size: 18px; font-weight: 700; padding: 12px 22px; border: 0; border-radius: 10px; background: #2f6bff; color: #fff; cursor: pointer; }
+  .item { border: 1px solid #e3e5e8; border-radius: 12px; padding: 18px; margin-bottom: 12px; font-size: 18px; }
+  .item b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #fff4cc; color: #7a5a00; }
+  .pill.ok { background: #dff6e6; color: #146b33; }
+  .empty { color: #8a9099; font-size: 17px; }
+</style></head>
+<body>
+<header id="title"></header>
+<main id="main"></main>
+<script>
+  const seat = new URLSearchParams(location.search).get("seat") ?? "intake";
+  const load = () => JSON.parse(localStorage.getItem("requests") ?? "[]");
+  const save = (list) => localStorage.setItem("requests", JSON.stringify(list));
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  document.getElementById("title").textContent = seat === "intake" ? "접수 창구" : "검토실";
+  function render() {
+    const list = load();
+    const main = document.getElementById("main");
+    if (seat === "intake") {
+      const mine = list.map((r) => `<div class="item" data-testid="sent-${r.id}"><b>${esc(r.title)}</b>${esc(r.detail)}<br><span class="pill${r.status === "승인" ? " ok" : ""}" data-testid="status-${r.id}">${r.status}</span></div>`).join("");
+      if (!main.dataset.ready) {
+        main.innerHTML = `<section><h2>새 요청</h2><label for="t">제목</label><input id="t" data-testid="title" placeholder="무엇을 요청하나요">
+          <label for="d">내용</label><textarea id="d" data-testid="detail" rows="3"></textarea><button data-testid="send">보내기</button></section>
+          <section><h2>보낸 요청</h2><div id="sent"></div></section>`;
+        main.dataset.ready = "1";
+        main.querySelector("[data-testid=send]").onclick = () => {
+          const title = main.querySelector("#t").value.trim(), detail = main.querySelector("#d").value.trim();
+          if (!title) return;
+          save([...load(), { id: Date.now().toString(36), title, detail, status: "검토 중" }]);
+          main.querySelector("#t").value = ""; main.querySelector("#d").value = "";
+          render();
+        };
+      }
+      document.getElementById("sent").innerHTML = mine || `<p class="empty">아직 보낸 요청이 없습니다</p>`;
+    } else {
+      main.innerHTML = `<section style="grid-column: span 2"><h2>들어온 요청</h2>${list.map((r) => `<div class="item" data-testid="inbox-${r.id}"><b>${esc(r.title)}</b>${esc(r.detail)}<br>
+        ${r.status === "승인" ? `<span class="pill ok">승인</span>` : `<button data-testid="approve-${r.id}" data-id="${r.id}">승인</button>`}</div>`).join("") || `<p class="empty">들어온 요청이 없습니다</p>`}</section>`;
+      main.querySelectorAll("button[data-id]").forEach((button) => button.onclick = () => {
+        save(load().map((r) => (r.id === button.dataset.id ? { ...r, status: "승인" } : r)));
+        render();
+      });
+    }
+  }
+  render();
+  addEventListener("storage", render);
+</script>
+</body></html>
