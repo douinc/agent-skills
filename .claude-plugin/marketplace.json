@@ -101,6 +101,13 @@
       "skills": ["./skills/intro-video"]
     },
     {
+      "name": "demo-film",
+      "description": "실제 제품 화면을 여러 자리에서 동시에 찍어 한 사건이 여러 사람을 거쳐 가는 시연 영상으로 엮는다. 생성 인물 장면과 입모양 맞추기, 한국어 내레이션·현장 음성, HyperFrames 조립과 납품까지 다룬다",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/demo-film"]
+    },
+    {
       "name": "release-showcase",
       "description": "정식 릴리스의 변경을 이전·이후 스크린샷, 클릭 흐름 녹화 영상, 비교·단계·탭·흐름도 컴포넌트로 보여 주는 파일 하나짜리 HTML 릴리스 문서를 만들고 기계 검사·화면 검수까지 한다",
       "source": "./",
