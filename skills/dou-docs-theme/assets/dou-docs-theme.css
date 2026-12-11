@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+
+  --dou-bg: #f4f4f5;
+  --dou-card: #ffffff;
+  --dou-sunk: #f4f4f5;
+  --dou-ink: #040711;
+  --dou-ink-2: #4d5562;
+  --dou-ink-3: #5f6879;
+  --dou-line: #e4e4e7;
+  --dou-line-soft: #f4f4f5;
+
+  --dou-blue: #1d4ed8;
+  --dou-blue-2: #3b82f6;
+  --dou-blue-soft: #eff6ff;
+  --dou-green: #15803d;
+  --dou-green-soft: #f0fdf4;
+  --dou-amber: #c2410c;
+  --dou-amber-soft: #fff7ed;
+  --dou-red: #b91c1c;
+  --dou-red-soft: #fef2f2;
+  --dou-violet: #6d28d9;
+  --dou-violet-soft: #f5f3ff;
+
+  --dou-blue-line: #bfdbfe;
+  --dou-chart-1: #93c5fd;
+  --dou-chart-2: #3b82f6;
+  --dou-chart-3: #2563eb;
+  --dou-chart-4: #1d4ed8;
+  --dou-chart-5: #1e40af;
+
+  --dou-code-bg: #18181b;
+  --dou-code-ink: #fafafa;
+
+  --dou-radius-sm: 10px;
+  --dou-radius: 18px;
+  --dou-radius-lg: 26px;
+  --dou-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .07);
+
+  --dou-font: "Dou Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --dou-mono: "Dou Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Dou Sans", monospace;
+
+  --dou-text: 16.5px;
+  --dou-leading: 1.7;
+  --dou-text-table: 15.5px;
+  --dou-text-small: 14px;
+  --dou-text-min: 13.5px;
+  --dou-h1: clamp(28px, 3.4vw, 38px);
+  --dou-h2: clamp(22px, 2.4vw, 27px);
+  --dou-h3: 19px;
+
+  --dou-sheet: 960px;
+  --dou-measure: 760px;
+}
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background: var(--dou-bg);
+  color: var(--dou-ink);
+  font: var(--dou-text)/var(--dou-leading) var(--dou-font);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dou-sheet {
+  max-width: var(--dou-sheet);
+  margin: 40px auto;
+  background: var(--dou-card);
+  border: 1px solid var(--dou-line);
+  border-radius: var(--dou-radius-lg);
+  box-shadow: var(--dou-shadow);
+  padding: 48px 56px;
+}
+
+@media (max-width: 720px) {
+  .dou-sheet { margin: 0; border-radius: 0; border-width: 0; padding: 28px 20px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .dou-sheet { margin: 0; border: 0; box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+}
+
+:root {
+  --dou-code-keyword: #93c5fd;
+  --dou-code-string: #86efac;
+  --dou-code-number: #fdba74;
+  --dou-code-name: #67e8f9;
+  --dou-code-comment: #a1a1aa;
+}
+
+.dou-tk-k { color: var(--dou-code-keyword); }
+.dou-tk-s { color: var(--dou-code-string); }
+.dou-tk-n { color: var(--dou-code-number); }
+.dou-tk-f { color: var(--dou-code-name); }
+.dou-tk-c { color: var(--dou-code-comment); }
+
+@media print {
+  :root {
+    --dou-code-keyword: #1d4ed8;
+    --dou-code-string: #15803d;
+    --dou-code-number: #c2410c;
+    --dou-code-name: #0e7490;
+    --dou-code-comment: #5f6879;
+  }
+}

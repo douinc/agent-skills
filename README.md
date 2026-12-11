@@ -130,6 +130,10 @@ npx skills add douinc/agent-skills \
 | [release-showcase](./skills/release-showcase/) | 릴리스 태그 사이의 변경을 이전·이후 스크린샷, 클릭 흐름 녹화 영상, 비교·단계·탭·흐름도 컴포넌트로 보여 주는 파일 하나짜리 HTML 릴리스 문서. 초안·재료 묶음(`init`), 글·자료 기계 검사(`check`), 태그 시점 코드 녹화(`build --record`), 데스크톱·모바일 폭 검수(`verify`) | `npx skills add douinc/agent-skills@release-showcase` |
 | [release-notes](./skills/release-notes/) | 정식 릴리스 태그 사이의 변경을 PR 본문까지 읽어 사용자가 겪는 변화 단위의 고정 양식 릴리스 노트로 쓰고 GitHub Release 본문에 올림. 재료·뼈대(`init`, 태그 전에는 `--at`), 병합 줄·빠진 PR·범위 밖 PR·복사된 노트 기계 검사(`check`), 본문 교체(`publish`), 쇼케이스 링크(`link`), 지난 릴리스 점검(`audit`), 테스트 채널 노트의 버전별 칸 검사(`check-test`). `release-showcase`와 같은 설정 파일을 쓰고 끝에서 쇼케이스로 넘김 | `npx skills add douinc/agent-skills@release-notes` |
 | [recording-share-html](./skills/recording-share-html/) | 회의·미팅 녹음의 STT 전사를 핵심·결정·할 일·숫자·상대 반응과 원문 전사 탭(찾기·화자 거르기)이 있는 파일 하나짜리 HTML 회의록으로 정리. 정리 지시문(`prompt.md`)·스키마·표준 라이브러리 렌더러(`render.py`) 포함 | `npx skills add douinc/agent-skills@recording-share-html` |
+| [dou-docs-theme](./skills/dou-docs-theme/) | 사람이 열어 읽을 HTML 문서(보고·제안·조사 결과·회고)를 같은 색·글자 크기·글꼴로 만드는 테마와 양식. 테마 CSS(`--dou-*` 변수)·부품 CSS·양식(회고, 빈 틀), 쓰인 글자만 글꼴을 넣고 코드에 문법 색을 입히는 `render.py`, 글자 크기를 재는 `check.py` 포함. 결과는 스크립트와 외부 요청이 없는 파일 하나 | `npx skills add douinc/agent-skills@dou-docs-theme` |
+| [end](./skills/end/) | 작업 세션을 끝낼 때 목표와 결과·막힌 것·배운 것·가져갈 것을 회고 한 장으로 정리하고, 가져갈 것을 개인(메모리, CLAUDE.md)과 조직(가이드라인 PR, 스킬 수정, 문서, 이슈)으로 나눠 반영하거나 제안. 프로젝트·주간 회고에도 같은 양식 사용 | `npx skills add douinc/agent-skills@end` |
+
+`end`에는 절차만 있고 회고 양식과 글꼴 도구는 `dou-docs-theme`의 것을 씁니다. 두 스킬을 함께 설치하세요. `dou-docs-theme`의 `render.py`는 fontTools와 Pygments를, `check.py`는 Chrome 계열 브라우저를 쓰고, 없으면 그 단계를 건너뛰고 알립니다. 본문 글꼴 Pretendard와 코드 글꼴 Monaspace Neon(둘 다 SIL OFL 1.1) 원본이 `assets/fonts/`에 라이선스 원문과 함께 들어 있습니다.
 
 ### Observability
 
