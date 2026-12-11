@@ -23,11 +23,11 @@ metadata:
 | 경로 | 받는 것 | 빠지는 것 |
 |---|---|---|
 | 스킬 설치. `npx skills add douinc/agent-skills@dou-docs-theme` | 양식, CSS, 글꼴, 도구 전부 | 없음 |
-| 설치 없이 문서 아카이브 MCP. `get_template('retro')` | 테마 CSS와 부품 CSS가 든 양식 파일 하나 | 글꼴 내장, 자동 문법 색, 점검 |
+| 설치 없이 문서 아카이브 MCP. `get_template('retro')`(회고), `get_template('dou-docs-blank')`(빈 틀) | 테마 CSS와 부품 CSS가 든 양식 파일 하나 | 글꼴 내장, 자동 문법 색, 점검 |
 
 - 두 경로에서 문서의 구성, 색, 글자 크기는 같다.
 - MCP로 받은 양식에는 글꼴이 들어 있지 않다. 문서는 읽는 PC의 글꼴로 보인다. 그 문서를 나중에 `render.py`에 넣으면 글꼴과 문법 색이 들어간다.
-- 이 SKILL.md만 문서 아카이브 양식으로 받아 읽고 있다면 `<SKILL_DIR>`의 도구와 양식 파일이 없다. 그때는 양식 `retro`를 받아 채우는 데까지만 하고 4, 5단계를 건너뛴다.
+- 이 SKILL.md만 문서 아카이브 양식으로 받아 읽고 있다면 `<SKILL_DIR>`의 도구와 양식 파일이 없다. 그때는 양식 `retro`나 `dou-docs-blank`를 받아 채우는 데까지만 하고 4, 5단계를 건너뛴다.
 
 ## 필요한 것
 
