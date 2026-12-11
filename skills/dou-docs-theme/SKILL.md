@@ -3,7 +3,7 @@ name: dou-docs-theme
 description: "사람이 열어 읽을 사내 HTML 문서(보고, 제안, 조사 결과, 검토, 회고)를 dou docs theme으로 만든다. 테마 CSS, 부품 CSS, 양식(회고, 빈 틀), 글꼴 넣는 도구, 코드 문법 색 도구, 글자 크기 점검 도구가 들어 있다. '문서 만들어 줘', 'HTML로 정리해 줘', '보고서로 만들어 줘', '제안 문서 초안', '회고 양식' 같은 요청에 쓴다. 다른 스킬이 같은 색과 글꼴을 가져다 쓸 때도 쓴다. 쓰는 것은 선택이다. 사용자가 다른 양식이나 모양을 정했으면 그쪽을 따른다. 릴리스 문서는 release-showcase가, 회의록은 recording-share-html이, 세션 회고 절차는 end가 맡는다."
 metadata:
   author: iw@dou.so
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # dou docs theme, 사내 문서를 쉽게 만드는 테마와 양식
