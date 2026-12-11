@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="dou-docs:template" content="retro">
+<title>회고, {{제목}}</title>
+<style id="dou-fonts"></style>
+<style id="dou-theme">
+:root {
+  color-scheme: light;
+
+  --dou-bg: #f4f4f5;
+  --dou-card: #ffffff;
+  --dou-sunk: #f4f4f5;
+  --dou-ink: #040711;
+  --dou-ink-2: #4d5562;
+  --dou-ink-3: #5f6879;
+  --dou-line: #e4e4e7;
+  --dou-line-soft: #f4f4f5;
+
+  --dou-blue: #1d4ed8;
+  --dou-blue-2: #3b82f6;
+  --dou-blue-soft: #eff6ff;
+  --dou-green: #15803d;
+  --dou-green-soft: #f0fdf4;
+  --dou-amber: #c2410c;
+  --dou-amber-soft: #fff7ed;
+  --dou-red: #b91c1c;
+  --dou-red-soft: #fef2f2;
+  --dou-violet: #6d28d9;
+  --dou-violet-soft: #f5f3ff;
+
+  --dou-blue-line: #bfdbfe;
+  --dou-chart-1: #93c5fd;
+  --dou-chart-2: #3b82f6;
+  --dou-chart-3: #2563eb;
+  --dou-chart-4: #1d4ed8;
+  --dou-chart-5: #1e40af;
+
+  --dou-code-bg: #18181b;
+  --dou-code-ink: #fafafa;
+
+  --dou-radius-sm: 10px;
+  --dou-radius: 18px;
+  --dou-radius-lg: 26px;
+  --dou-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .07);
+
+  --dou-font: "Dou Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --dou-mono: "Dou Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Dou Sans", monospace;
+
+  --dou-text: 16.5px;
+  --dou-leading: 1.7;
+  --dou-text-table: 15.5px;
+  --dou-text-small: 14px;
+  --dou-text-min: 13.5px;
+  --dou-h1: clamp(28px, 3.4vw, 38px);
+  --dou-h2: clamp(22px, 2.4vw, 27px);
+  --dou-h3: 19px;
+
+  --dou-sheet: 960px;
+  --dou-measure: 760px;
+}
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background: var(--dou-bg);
+  color: var(--dou-ink);
+  font: var(--dou-text)/var(--dou-leading) var(--dou-font);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dou-sheet {
+  max-width: var(--dou-sheet);
+  margin: 40px auto;
+  background: var(--dou-card);
+  border: 1px solid var(--dou-line);
+  border-radius: var(--dou-radius-lg);
+  box-shadow: var(--dou-shadow);
+  padding: 48px 56px;
+}
+
+@media (max-width: 720px) {
+  .dou-sheet { margin: 0; border-radius: 0; border-width: 0; padding: 28px 20px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .dou-sheet { margin: 0; border: 0; box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+}
+
+:root {
+  --dou-code-keyword: #93c5fd;
+  --dou-code-string: #86efac;
+  --dou-code-number: #fdba74;
+  --dou-code-name: #67e8f9;
+  --dou-code-comment: #a1a1aa;
+}
+
+.dou-tk-k { color: var(--dou-code-keyword); }
+.dou-tk-s { color: var(--dou-code-string); }
+.dou-tk-n { color: var(--dou-code-number); }
+.dou-tk-f { color: var(--dou-code-name); }
+.dou-tk-c { color: var(--dou-code-comment); }
+
+@media print {
+  :root {
+    --dou-code-keyword: #1d4ed8;
+    --dou-code-string: #15803d;
+    --dou-code-number: #c2410c;
+    --dou-code-name: #0e7490;
+    --dou-code-comment: #5f6879;
+  }
+}
+</style>
+<style id="dou-components">
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 0 24px 24px;
+}
+
+a {
+  color: var(--dou-blue);
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--dou-ink);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+code {
+  font-family: var(--dou-mono);
+  font-size: 15px;
+  font-weight: 400;
+  background: var(--dou-sunk);
+  color: var(--dou-ink);
+  padding: 1px 5px;
+  border-radius: 6px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+table code {
+  font-size: var(--dou-text-table);
+}
+
+h1 {
+  font-size: var(--dou-h1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0 0 18px;
+  color: var(--dou-ink);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--dou-h2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 0 0 18px;
+  color: var(--dou-ink);
+}
+
+h3 {
+  font-size: var(--dou-h3);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin: 0 0 6px;
+  color: var(--dou-ink);
+}
+
+.dou-nw {
+  white-space: nowrap;
+}
+
+.dou-k {
+  color: var(--dou-ink-3);
+}
+
+.dou-measure {
+  max-width: var(--dou-measure);
+}
+
+.dou-sheet > section {
+  margin-top: 40px;
+}
+
+.dou-sheet > section + section {
+  padding-top: 40px;
+  border-top: 1px solid var(--dou-line);
+}
+
+.dou-head {
+  margin-bottom: 28px;
+}
+
+.dou-eyebrow {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--dou-ink-3);
+  margin: 0 0 10px;
+}
+
+.dou-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 15px;
+  color: var(--dou-ink);
+}
+
+.dou-meta .dou-k {
+  margin-right: 2px;
+}
+
+.dou-meta-item + .dou-meta-item::before {
+  content: "·";
+  color: var(--dou-ink-3);
+  margin-right: 12px;
+}
+
+.dou-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  padding: 3px 11px;
+  white-space: nowrap;
+  background: var(--dou-sunk);
+  color: var(--dou-ink-2);
+}
+
+.dou-chip.ok {
+  background: var(--dou-green-soft);
+  color: var(--dou-green);
+}
+
+.dou-chip.info {
+  background: var(--dou-blue-soft);
+  color: var(--dou-blue);
+}
+
+.dou-chip.warn {
+  background: var(--dou-amber-soft);
+  color: var(--dou-amber);
+}
+
+.dou-chip.bad {
+  background: var(--dou-red-soft);
+  color: var(--dou-red);
+}
+
+.dou-summary {
+  background: var(--dou-blue-soft);
+  border-radius: var(--dou-radius);
+  padding: 22px 28px 24px;
+}
+
+.dou-summary-label {
+  font-size: 15px;
+  color: var(--dou-blue);
+  margin-bottom: 6px;
+}
+
+.dou-summary p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--dou-ink);
+}
+
+table.dou-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table.dou-table thead th {
+  text-align: left;
+  font-size: var(--dou-text-table);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--dou-ink-2);
+  background: var(--dou-bg);
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+table.dou-table thead th:first-child {
+  border-radius: var(--dou-radius-sm) 0 0 var(--dou-radius-sm);
+}
+
+table.dou-table thead th:last-child {
+  border-radius: 0 var(--dou-radius-sm) var(--dou-radius-sm) 0;
+}
+
+table.dou-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dou-line-soft);
+  font-size: var(--dou-text-table);
+  line-height: 1.6;
+  vertical-align: top;
+  color: var(--dou-ink);
+}
+
+table.dou-table tbody td:first-child {
+  font-weight: 600;
+}
+
+table.dou-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.dou-table .dou-chip {
+  font-size: var(--dou-text-table);
+  padding: 1px 11px;
+}
+
+table.dou-table .dou-k {
+  margin-right: 6px;
+}
+
+.dou-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.dou-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dou-items li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--dou-line-soft);
+  font-size: var(--dou-text-table);
+  line-height: 1.65;
+  color: var(--dou-ink);
+}
+
+.dou-items li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dou-items p {
+  margin: 0;
+}
+
+.dou-items .dou-sub {
+  margin-top: 4px;
+  color: var(--dou-ink-2);
+}
+
+.dou-items .dou-sub .dou-k {
+  color: var(--dou-green);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.dou-numbered {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: dou-number;
+  max-width: var(--dou-measure);
+}
+
+.dou-numbered li {
+  position: relative;
+  counter-increment: dou-number;
+  padding: 0 0 20px 48px;
+}
+
+.dou-numbered li:last-child {
+  padding-bottom: 0;
+}
+
+.dou-numbered li::before {
+  content: counter(dou-number);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--dou-blue-soft);
+  color: var(--dou-blue);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dou-numbered p {
+  margin: 0;
+  color: var(--dou-ink-2);
+}
+
+.dou-numbered p:first-child {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 30px;
+  color: var(--dou-ink);
+}
+
+.dou-check {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--dou-line-soft);
+}
+
+.dou-check:first-child {
+  padding-top: 4px;
+}
+
+.dou-check:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dou-check-box {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border: 1.5px solid var(--dou-ink-3);
+  border-radius: 7px;
+  background: var(--dou-card);
+}
+
+.dou-check.done .dou-check-box {
+  background: var(--dou-green);
+  border-color: var(--dou-green);
+}
+
+.dou-check.done .dou-check-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--dou-card);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+.dou-check-text {
+  color: var(--dou-ink);
+}
+
+.dou-check.done .dou-check-text {
+  color: var(--dou-ink-3);
+}
+
+.dou-check-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 1px;
+  font-size: 15px;
+  color: var(--dou-ink);
+  white-space: nowrap;
+}
+
+.dou-check-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dou-facts {
+  margin: 0;
+}
+
+.dou-fact {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--dou-line-soft);
+  font-size: var(--dou-text-table);
+  line-height: 1.6;
+}
+
+.dou-fact:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dou-fact:last-child {
+  padding-bottom: 0;
+}
+
+.dou-fact dt {
+  color: var(--dou-ink-3);
+}
+
+.dou-fact dd {
+  margin: 0;
+  color: var(--dou-ink);
+}
+
+.dou-fact code {
+  background: none;
+  padding: 0;
+}
+
+pre.dou-code {
+  margin: 0 0 14px;
+  padding: 18px 22px;
+  border-radius: var(--dou-radius-sm);
+  background: var(--dou-code-bg);
+  color: var(--dou-code-ink);
+  font-family: var(--dou-mono);
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.dou-foot {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--dou-line);
+  font-size: var(--dou-text-small);
+  line-height: 1.7;
+  color: var(--dou-ink-3);
+}
+
+.dou-foot p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 0;
+  }
+
+  .dou-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .dou-check {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .dou-check-meta {
+    grid-column: 2;
+  }
+
+  .dou-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  table.dou-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm 13mm;
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  pre.dou-code {
+    background: var(--dou-sunk);
+    color: var(--dou-ink);
+    border: 1px solid var(--dou-line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .dou-summary,
+  .dou-items li,
+  .dou-numbered li,
+  .dou-check,
+  .dou-fact,
+  pre.dou-code,
+  tr {
+    break-inside: avoid;
+  }
+}
+</style>
+<style>
+.retro-goals td:first-child {
+  width: 24%;
+}
+
+.retro-goals td:last-child {
+  width: 17%;
+  white-space: nowrap;
+}
+
+.retro-carry td:first-child {
+  width: 46%;
+}
+
+.retro-carry td:last-child {
+  width: 13%;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main class="dou-sheet">
+
+  <header class="dou-head">
+    <p class="dou-eyebrow">회고 · {{종류}}</p>
+    <h1>{{제목}}</h1>
+    <div class="dou-meta">
+      <span class="dou-chip ok">끝남</span>
+      <span class="dou-chip info">이어서 함</span>
+      <span class="dou-chip warn">막힘</span>
+      <span class="dou-meta-item"><span class="dou-k">작성자</span> {{작성자}}</span>
+      <span class="dou-meta-item"><span class="dou-k">{{날짜 또는 기간}}</span> {{YYYY-MM-DD}}</span>
+    </div>
+  </header>
+
+  <div class="dou-summary">
+    <div class="dou-summary-label">한 줄 결론</div>
+    <p>{{무엇을 하려 했고 어디까지 됐는지 두 문장 안쪽으로}}</p>
+  </div>
+
+  <section id="goals">
+    <h2>목표와 결과</h2>
+    <table class="dou-table retro-goals">
+      <thead>
+        <tr><th>목표</th><th>결과</th><th>근거</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{목표}}</td>
+          <td>{{결과 한두 문장}}</td>
+          <td><a href="{{근거 주소}}">{{근거 이름}}</a></td>
+        </tr>
+        <tr>
+          <td>{{목표}}</td>
+          <td>{{결과 한두 문장}}</td>
+          <td><a href="{{근거 주소}}">{{근거 이름}}</a></td>
+        </tr>
+        <tr>
+          <td>{{목표}}</td>
+          <td>{{결과 한두 문장}}</td>
+          <td><a href="{{근거 주소}}">{{근거 이름}}</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="went">
+    <h2>잘된 것과 막힌 것</h2>
+    <div class="dou-pair">
+      <div>
+        <h3>잘된 것</h3>
+        <ul class="dou-items">
+          <li>{{다음에도 그대로 할 것}}</li>
+          <li>{{다음에도 그대로 할 것}}</li>
+        </ul>
+      </div>
+      <div>
+        <h3>막힌 것</h3>
+        <ul class="dou-items">
+          <li>
+            <p>{{막힌 것}}</p>
+            <p class="dou-sub"><span class="dou-k">푼 방법</span>{{어떻게 풀었는지 한 줄}}</p>
+          </li>
+          <li>
+            <p>{{막힌 것}}</p>
+            <p class="dou-sub"><span class="dou-k">푼 방법</span>{{어떻게 풀었는지 한 줄}}</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="learned">
+    <h2>배운 것</h2>
+    <ol class="dou-numbered">
+      <li>
+        <p>{{~할 때는 ~한다}}</p>
+        <p>{{이유 한 줄}}</p>
+      </li>
+      <li>
+        <p>{{~할 때는 ~한다}}</p>
+        <p>{{이유 한 줄}}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="carry">
+    <h2>가져갈 것</h2>
+    <table class="dou-table retro-carry">
+      <thead>
+        <tr><th>항목</th><th>갈 곳</th><th>상태</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{항목}}</td>
+          <td><span class="dou-k">개인</span>{{Claude 메모리 또는 개인 CLAUDE.md}}</td>
+          <td><span class="dou-chip ok">반영함</span></td>
+        </tr>
+        <tr>
+          <td>{{항목}}</td>
+          <td><span class="dou-k">조직</span>{{가이드라인 PR, 스킬 수정, 문서 아카이브 문서, 이슈 중 하나}}</td>
+          <td><span class="dou-chip info">제안</span></td>
+        </tr>
+        <tr>
+          <td>{{항목}}</td>
+          <td><span class="dou-k">조직</span>{{갈 곳}}</td>
+          <td><span class="dou-chip">보류</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="todo">
+    <h2>남은 일</h2>
+    <div class="dou-checks">
+      <div class="dou-check">
+        <span class="dou-check-box"></span>
+        <span class="dou-check-text">{{남은 일}}</span>
+        <span class="dou-check-meta"><span class="dou-check-field"><span class="dou-k">담당</span><span>{{담당}}</span></span><span class="dou-check-field"><span class="dou-k">기한</span><span>{{기한}}</span></span></span>
+      </div>
+      <div class="dou-check">
+        <span class="dou-check-box"></span>
+        <span class="dou-check-text">{{남은 일}}</span>
+        <span class="dou-check-meta"><span class="dou-check-field"><span class="dou-k">담당</span><span>{{담당}}</span></span><span class="dou-check-field"><span class="dou-k">기한</span><span class="dou-chip warn">미정</span></span></span>
+      </div>
+      <div class="dou-check done">
+        <span class="dou-check-box"></span>
+        <span class="dou-check-text">{{끝낸 일}}</span>
+        <span class="dou-check-meta"><span class="dou-check-field"><span class="dou-k">담당</span><span>{{담당}}</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <h2>근거</h2>
+    <dl class="dou-facts">
+      <div class="dou-fact">
+        <dt>{{근거 종류}}</dt>
+        <dd><a href="{{주소}}">{{이름}}</a></dd>
+      </div>
+      <div class="dou-fact">
+        <dt>{{근거 종류}}</dt>
+        <dd><code>{{경로나 명령}}</code></dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer class="dou-foot">
+    <p>회고 양식 0.1 · dou docs theme 초안 0.3</p>
+  </footer>
+
+</main>
+</body>
+</html>

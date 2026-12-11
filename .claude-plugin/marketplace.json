@@ -127,6 +127,20 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/recording-share-html"]
+    },
+    {
+      "name": "dou-docs-theme",
+      "description": "사람이 열어 읽을 HTML 문서를 같은 색·글자 크기·글꼴로 만드는 테마와 양식. 회고와 빈 틀 양식, 글꼴과 코드 문법 색을 넣는 도구, 글자 크기 점검 도구가 들어 있다",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/dou-docs-theme"]
+    },
+    {
+      "name": "end",
+      "description": "작업 세션을 끝낼 때 회고 한 장을 만들고, 가져갈 것을 개인과 조직으로 나눠 반영하거나 제안한다",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/end"]
     }
   ]
 }
