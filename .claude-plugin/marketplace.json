@@ -141,6 +141,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/end"]
+    },
+    {
+      "name": "asd-ste100-ko",
+      "description": "ASD-STE100 통제 언어 원칙을 한국어에 각색해 시스템 프롬프트·도구 설명·에이전트 간 지시문·오류 메시지에서 모호성을 제거하고 결정론적 린터로 검증한다",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/asd-ste100-ko"]
     }
   ]
 }
