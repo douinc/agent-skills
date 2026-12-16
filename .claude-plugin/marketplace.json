@@ -122,6 +122,13 @@
       "skills": ["./skills/release-notes"]
     },
     {
+      "name": "test-request",
+      "description": "여러 사람이 나눠 하는 수동 테스트를 요청하는 HTML 문서를 만든다. 담당자별 시트와 결과 양식이 들어 있고, 전달을 누르면 Discord에 붙일 결과 메시지가 나온다",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/test-request"]
+    },
+    {
       "name": "recording-share-html",
       "description": "회의·미팅 녹음의 STT 전사를 핵심·결정·할 일·숫자와 원문 전사 탭이 있는 파일 하나짜리 HTML 회의록으로 정리한다",
       "source": "./",
