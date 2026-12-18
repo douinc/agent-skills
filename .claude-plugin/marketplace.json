@@ -14,154 +14,144 @@
       "description": "UX 한국어 라이팅 관련 스킬 모음",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/ux-writing-korean"]
+      "skills": [
+        "./skills/ux-writing-korean"
+      ]
     },
     {
       "name": "figma-icons-iconify",
       "description": "Fetch and insert real SVG icons from Iconify API into Figma designs",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/figma-icons-iconify"]
+      "skills": [
+        "./skills/figma-icons-iconify"
+      ]
     },
     {
       "name": "figma-logos-svgl",
       "description": "Fetch and insert real SVG brand logos from SVGL API into Figma designs",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/figma-logos-svgl"]
+      "skills": [
+        "./skills/figma-logos-svgl"
+      ]
     },
     {
       "name": "writing-project-readme",
       "description": "Write or fully rewrite a project README that covers tech stack, architecture, features, and service description — readable by both non-engineers and developers",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/writing-project-readme"]
+      "skills": [
+        "./skills/writing-project-readme"
+      ]
     },
     {
       "name": "onboarding-design",
       "description": "회원가입 플로우, 목표 선택 퀴즈, 권한 요청 화면, 페이월 등 사용자의 첫 번째 의미 있는 행동 이전 화면을 설계·검토할 때 사용",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/onboarding-design"]
+      "skills": [
+        "./skills/onboarding-design"
+      ]
     },
     {
       "name": "design-md-to-shadcn",
       "description": "Apply an external DESIGN.md (Google Labs design-token format) to a project's shadcn/ui theme",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/design-md-to-shadcn"]
-    },
-    {
-      "name": "langfuse-laravel-ai",
-      "description": "Connect Langfuse tracing to a Laravel app using the laravel/ai SDK via initred/laravel-langfuse auto-instrumentation plus trace context enrichment (session/user/metadata)",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/langfuse-laravel-ai"]
-    },
-    {
-      "name": "public-sector-rfp-authoring",
-      "description": "공공기관·지자체 입찰공고, 제안요청서(RFP), 과업지시서 등 발주기관 관점의 공공사업 문서를 작성·검토할 때 사용",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/public-sector-rfp-authoring"]
+      "skills": [
+        "./skills/design-md-to-shadcn"
+      ]
     },
     {
       "name": "graph-engineering",
       "description": "Map cross-component dependencies, constraints, decisions, and evidence into durable project knowledge",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/graph-engineering"]
+      "skills": [
+        "./skills/graph-engineering"
+      ]
     },
     {
       "name": "loop-engineering",
       "description": "Run bounded multi-step work with repeated verification and explicit completion or stop decisions",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/loop-engineering"]
+      "skills": [
+        "./skills/loop-engineering"
+      ]
     },
     {
       "name": "token-audit",
       "description": "Audit a Claude Code or Codex CLI project for token waste with an evidence-based checklist and apply fixes with the user's approval",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/token-audit"]
+      "skills": [
+        "./skills/token-audit"
+      ]
     },
     {
       "name": "ko-natural",
       "description": "요약·앱 카피·푸시·이메일·보고서 등 사람이 읽을 한국어를 번역투·GPT체 없이 생성·교정하고, 패턴 사전 기반 자동 린트로 검증",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/ko-natural"]
+      "skills": [
+        "./skills/ko-natural"
+      ]
     },
     {
       "name": "intro-video",
       "description": "회사·제품·서비스·기능 소개 영상을 HyperFrames로 제작하고 브리프·브랜드 토큰·사실 기반 한국어 카피·OpenRouter 내레이션·ElevenLabs 효과음과 배경음악(선택)·스틸 검수와 렌더 승인 게이트로 품질을 고정",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/intro-video"]
-    },
-    {
-      "name": "demo-film",
-      "description": "실제 제품 화면을 여러 자리에서 동시에 찍어 한 사건이 여러 사람을 거쳐 가는 시연 영상으로 엮는다. 생성 인물 장면과 입모양 맞추기, 한국어 내레이션·현장 음성, HyperFrames 조립과 납품까지 다룬다",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/demo-film"]
+      "skills": [
+        "./skills/intro-video"
+      ]
     },
     {
       "name": "release-showcase",
       "description": "정식 릴리스의 변경을 이전·이후 스크린샷, 클릭 흐름 녹화 영상, 비교·단계·탭·흐름도 컴포넌트로 보여 주는 파일 하나짜리 HTML 릴리스 문서를 만들고 기계 검사·화면 검수까지 한다",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/release-showcase"]
+      "skills": [
+        "./skills/release-showcase"
+      ]
     },
     {
       "name": "release-notes",
       "description": "정식 릴리스 태그 사이의 변경을 PR 본문까지 읽어 사용자가 겪는 변화 단위의 고정 양식 릴리스 노트로 쓰고, 기계 검사를 거쳐 GitHub Release 본문에 올린다",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/release-notes"]
-    },
-    {
-      "name": "test-request",
-      "description": "여러 사람이 나눠 하는 수동 테스트를 요청하는 HTML 문서를 만든다. 담당자별 시트와 결과 양식이 들어 있고, 전달을 누르면 Discord에 붙일 결과 메시지가 나온다",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/test-request"]
+      "skills": [
+        "./skills/release-notes"
+      ]
     },
     {
       "name": "recording-share-html",
       "description": "회의·미팅 녹음의 STT 전사를 핵심·결정·할 일·숫자와 원문 전사 탭이 있는 파일 하나짜리 HTML 회의록으로 정리한다",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/recording-share-html"]
-    },
-    {
-      "name": "dou-docs-theme",
-      "description": "사람이 열어 읽을 HTML 문서를 같은 색·글자 크기·글꼴로 만드는 테마와 양식. 회고와 빈 틀 양식, 글꼴과 코드 문법 색을 넣는 도구, 글자 크기 점검 도구가 들어 있다",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/dou-docs-theme"]
-    },
-    {
-      "name": "end",
-      "description": "작업 세션을 끝낼 때 에이전트가 읽는 세션 기록과 사람이 읽는 회고 한 장을 남기고, 가져갈 것을 개인과 조직으로 나눠 반영하거나 제안한다",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/end"]
+      "skills": [
+        "./skills/recording-share-html"
+      ]
     },
     {
       "name": "asd-ste100-ko",
       "description": "ASD-STE100 통제 언어 원칙을 한국어에 각색해 시스템 프롬프트·도구 설명·에이전트 간 지시문·오류 메시지에서 모호성을 제거하고 결정론적 린터로 검증한다",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/asd-ste100-ko"]
+      "skills": [
+        "./skills/asd-ste100-ko"
+      ]
     },
     {
       "name": "html-deck",
       "description": "브라우저로 여는 파일 하나짜리 HTML 발표 덱(1920x1080 무대, 유리판 카드, 발표자 노트, 전체 장 보기)을 만들고, 내용과 받는 곳에 맞춰 색·표지 그림·로고를 바꾼다",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/html-deck"]
+      "skills": [
+        "./skills/html-deck"
+      ]
     }
   ]
 }

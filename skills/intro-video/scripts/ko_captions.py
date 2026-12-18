@@ -2,7 +2,7 @@
 """HyperFrames 자막을 한국어 구절 단위로 다시 묶는다.
 
 HyperFrames `captions.mjs`는 0.18초 쉼과 2–4단어 상한으로 자막을 나눈다. 한국어에서는
-"주식회사 / 도우입니다."나 "그리고 그 / 서비스를"처럼 구절 중간이 끊긴다. 이 스크립트는
+"주식회사 / 예시입니다."나 "그리고 그 / 서비스를"처럼 구절 중간이 끊긴다. 이 스크립트는
 `captions.mjs build` 뒤에 실행해 `caption_groups.json`과 `compositions/captions.html`의
 `var GROUPS = [...]`를 다시 쓴다. 단어 시각은 건드리지 않는다.
 

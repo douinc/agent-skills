@@ -58,7 +58,7 @@ python3 <SKILL_DIR>/scripts/openrouter_media.py models --modality speech --zdr -
 워크플로(`product-launch-video`, `faceless-explainer`)의 Step 3.1 Audio를 아래로 **대체한다**. 워크플로의 `audio.mjs` 생성 명령(`--script … --out ./audio_meta.json`)은 실행하지 않는다. 실행하면 음성을 HeyGen이나 Kokoro로 다시 만들어 덮어쓴다.
 
 1. **원고를 HyperFrames `SCRIPT.md` 형식으로 쓴다.** `## Line N — <이름> (Frame N)` 헤더, `**Delivery:**` 한 줄, 4칸 들여쓴 읽을 문장 순서다. 머리에 `**Voice direction:**`을 두면 Gemini 계열에 톤 지시로 전달된다.
-   - 라틴 문자 브랜드명·약어는 `{표기|읽기}`로 쓴다. 예: `{AI|에이아이}를`, `{DOU INC.|도우 인크}`. TTS는 읽기를, 자막은 표기를 쓴다. 그냥 "에이아이"로 쓰면 자막에도 "에이아이"가 나간다.
+   - 라틴 문자 브랜드명·약어는 `{표기|읽기}`로 쓴다. 예: `{AI|에이아이}를`, `{ACME INC.|애크미 인크}`. TTS는 읽기를, 자막은 표기를 쓴다. 그냥 "에이아이"로 쓰면 자막에도 "에이아이"가 나간다.
    - 자막 구절 경계는 ` / `(앞뒤 공백)로 표시한다. TTS에는 전달되지 않고 `ko_captions.py`가 쓴다. 관형절("그 바탕이 되는 / 인프라")처럼 자동으로는 못 나누는 곳에 특히 쓴다.
    - 숫자는 그대로 둬도 되지만, 첫 생성 뒤 읽는 방식을 확인한다.
    - 분량은 초당 약 6자로 잡고 시작한다(실측 메모). 사실이 적으면 문장을 늘리지 말고 속도(`--speed 0.9`)와 끝 홀드로 길이를 맞춘다.
