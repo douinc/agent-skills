@@ -1,6 +1,6 @@
 ---
 name: html-deck
-description: "오프라인에서 브라우저로 넘기는 단일 HTML 발표 자료를 만들거나 deck.json이 있는 기존 덱을 수정한다. HTML 슬라이드, 웹 발표 자료, single-file HTML deck, HTML slides 요청에 쓴다. 발표자 노트, 단계별 공개, 모바일 읽기, 테마, 그림과 영상 삽입, Chrome 점검을 지원한다. 편집 가능한 PPTX는 PPTX용 스킬, 읽는 문서는 dou-docs-theme, 릴리스 소개는 release-showcase를 쓴다."
+description: "오프라인에서 브라우저로 넘기는 단일 HTML 발표 자료를 만들거나 deck.json이 있는 기존 덱을 수정한다. HTML 슬라이드, 웹 발표 자료, single-file HTML deck, HTML slides 요청에 쓴다. 발표자 노트, 단계별 공개, 모바일 읽기, 테마, 그림과 영상 삽입, Chrome 점검을 지원한다. 편집 가능한 PPTX는 PPTX용 스킬, 읽는 HTML 문서는 문서용 스킬, 릴리스 소개는 release-showcase를 쓴다."
 metadata:
   author: d@dou.so
   version: "0.2.0"
