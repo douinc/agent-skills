@@ -100,7 +100,7 @@ npx hyperframes init "videos/<project>" --non-interactive --example=blank --skil
 | 스토리보드·원고 | 아래 "한국어 카피" 규칙과 "장면이 하는 일" 점검. 스토리보드 승인 게이트는 그대로 둔다. 글자만 있는 프레임은 `asset_candidates:`를 비워 둔다(설명 문구를 쓰면 파일명으로 읽혀 404 경고가 난다) |
 | Audio(Step 3.1) | **4단계 OpenRouter 내레이션으로 대체한다.** 워크플로의 `audio.mjs` 생성 명령은 실행하지 않는다(음성을 덮어쓴다). 그래픽형이면 무음 표시(`music: none`, `SCRIPT.md` 없음) 또는 효과음만 둔다. 효과음·음악을 ElevenLabs로 만들기로 했으면 `references/elevenlabs.md`로 만들어 `source: host`로 등록한다 |
 | 프레임 빌드 | 워크플로의 `frame-packets`를 돌린 직후, 작업자 역할 파일에 모션 규칙을 덧붙인다: `cat <SKILL_DIR>/references/motion-rules.md >> .hyperframes/frame-packets/_role.md`(패킷을 다시 만들면 다시 붙인다). 워크플로가 주입하는 장면 전환(`transitions.mjs`)의 이징은 그대로 둔다 |
-| 자막(`captions.mjs build`) 뒤 | 한국어 자막을 구절 단위로 다시 묶는다: `python3 <SKILL_DIR>/scripts/ko_captions.py --project .`. HyperFrames는 쉼과 단어 수로 끊어 "주식회사 / 도우입니다."처럼 구절을 가른다. 자막을 다시 만들 때마다 다시 돌린다 |
+| 자막(`captions.mjs build`) 뒤 | 한국어 자막을 구절 단위로 다시 묶는다: `python3 <SKILL_DIR>/scripts/ko_captions.py --project .`. HyperFrames는 쉼과 단어 수로 끊어 "주식회사 / 예시입니다."처럼 구절을 가른다. 자막을 다시 만들 때마다 다시 돌린다 |
 | 조립(`assemble-index`) 뒤 | 스틸에서 영상 바탕이 브리프 bg인지 본다. 장면 전환 사이로 비치는 바탕이 다른 색이면 `frame.md`의 색 역할 확인부터 다시 한다 |
 | Finalize | 5·6단계로 진행한다 |
 
