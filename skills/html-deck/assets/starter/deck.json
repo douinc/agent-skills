@@ -4,13 +4,13 @@
   "lang": "ko",
   "hud": {
     "title": "덱 제목 · 부제",
-    "footer": "받는 곳 · 주식회사 도우 · 2026. 1. 1."
+    "footer": "받는 곳 · 회사 이름 · 2026. 1. 1."
   },
   "sections": {
     "in": "개요",
     "body": "본론",
     "next": "다음 할 일"
   },
-  "theme": "dou",
+  "theme": "navy",
   "out": "deck.html"
 }

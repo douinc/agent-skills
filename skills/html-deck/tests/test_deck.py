@@ -69,9 +69,9 @@ class DeckTests(unittest.TestCase):
 
     def test_embed_media(self):
         (self.root / "clip.mp4").write_bytes(b"video")
-        self.finished("""<img alt="src='ignore.svg'" data-src="ignore.svg" src='img/dou.svg'>
+        self.finished("""<img alt="src='ignore.svg'" data-src="ignore.svg" src='img/logo.svg'>
                          <video src=clip.mp4 poster='img/screen.svg'></video>""")
-        (self.root / "deck.css").write_text(".hero {background: url('img/dou.svg')}")
+        (self.root / "deck.css").write_text(".hero {background: url('img/logo.svg')}")
         self.cli("build")
         doc = self.out.read_text(encoding="utf-8")
         self.assertEqual(doc.count("data:image/svg+xml;base64,"), 3)
@@ -80,7 +80,7 @@ class DeckTests(unittest.TestCase):
 
     def test_offline_contract(self):
         for body in ("<img src='https://example.org/a.jpg'>", "<img src=//example.org/a.jpg>",
-                     '<img srcset="img/dou.svg 2x">', '<div style="background:url(a.jpg)"></div>'):
+                     '<img srcset="img/logo.svg 2x">', '<div style="background:url(a.jpg)"></div>'):
             with self.subTest(body=body):
                 self.finished(body)
                 self.cli("build", code=1)
@@ -105,9 +105,9 @@ class DeckTests(unittest.TestCase):
         chrome.write_text("#!/bin/sh\nexit 0\n")
         chrome.chmod(0o755)
         env = {"HTML_DECK_CHROME": str(chrome)}
-        self.finished("<img src='img/dou.svg'>")
+        self.finished("<img src='img/logo.svg'>")
         self.cli("build", "--no-font")
-        img = self.root / "img/dou.svg"
+        img = self.root / "img/logo.svg"
         img.write_bytes(b"<svg>changed</svg>")
         os.utime(img, (1, 1))
         shots = self.root / "shots"

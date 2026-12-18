@@ -1,6 +1,6 @@
 ---
 name: html-deck
-description: "오프라인에서 브라우저로 넘기는 단일 HTML 발표 자료를 만들거나 deck.json이 있는 기존 덱을 수정한다. HTML 슬라이드, 웹 발표 자료, single-file HTML deck, HTML slides 요청에 쓴다. 발표자 노트, 단계별 공개, 모바일 읽기, 테마, 그림과 영상 삽입, Chrome 점검을 지원한다. 편집 가능한 PPTX는 dou-ppt-design, 읽는 문서는 dou-docs-theme, 릴리스 소개는 release-showcase를 쓴다."
+description: "오프라인에서 브라우저로 넘기는 단일 HTML 발표 자료를 만들거나 deck.json이 있는 기존 덱을 수정한다. HTML 슬라이드, 웹 발표 자료, single-file HTML deck, HTML slides 요청에 쓴다. 발표자 노트, 단계별 공개, 모바일 읽기, 테마, 그림과 영상 삽입, Chrome 점검을 지원한다. 편집 가능한 PPTX는 PPTX용 스킬, 읽는 문서는 dou-docs-theme, 릴리스 소개는 release-showcase를 쓴다."
 metadata:
   author: d@dou.so
   version: "0.2.0"
@@ -44,7 +44,7 @@ metadata:
 | 정할 것 | 어디에 쓰이는지 | 기본값 |
 |---|---|---|
 | 누구 앞에서, 무슨 자리인지 | 말투, 장 수, 표지의 행사 이름 | 재료에서 읽는다 |
-| 받는 곳의 이름과 로고, 색 | 표지 로고 줄, 테마 | 로고 없이 이름을 글자로, 테마 `dou` |
+| 받는 곳의 이름과 로고, 색 | 표지 로고 줄, 테마 | 로고 없이 이름을 글자로, 테마 `navy` |
 | 발표 시간 | 장 수(1분에 한 장 안팎) | 15분, 15장 안팎 |
 | 날짜, 장소, 발표하는 곳 | 표지 아랫줄, 바닥글 | 확인한 항목만 표시 |
 | 화면 캡처, 영상, 그림 | 실제 화면 장 | 없으면 그 장을 만들지 않는다 |
@@ -71,13 +71,13 @@ deck theme --brand '#0f8a5f'           # 색 하나로 테마 값을 만들고 �
 
 기존 덱은 `init`을 건너뛰고 원본 폴더에서 작업한다. `slides/`가 있으면 그 안의 HTML만 이름 순으로 읽고 `slides.html`은 무시한다. 결과 HTML을 직접 편집하면 다음 빌드에서 사라진다.
 
-`--title`은 문서 제목과 머리글만 바꾼다. 표지의 제목, 행사명, 로고, 날짜, 바닥글, 설명, 예시 숫자와 노트를 모두 검토한다. 도우가 발표하는지 확인되지 않으면 예시 회사명과 로고를 뺀다.
+`--title`은 문서 제목과 머리글만 바꾼다. 표지의 제목, 행사명, 로고, 날짜, 바닥글, 설명, 예시 숫자와 노트를 모두 검토한다. 시작 덱의 자리표시 로고(`img/logo.svg`)와 `회사 이름`, `연락처`는 실제 값으로 바꾸거나, 확인되지 않으면 뺀다.
 
 `init`이 만드는 `slides.html`에는 장의 틀이 종류별로 하나씩 들어 있다. 쓸 틀만 남기고 내용을 바꾼다. 쓰지 않는 장은 지운다.
 
 **테마와 표지 그림은 내용과 받는 곳을 보고 고른다.** 고르는 기준, 색을 뽑는 법, 표지 그림 네 가지와 새로 그리는 법은 [references/theme.md](references/theme.md)에 있다. 요약은 이렇다.
 
-- 테마. 도우가 주체인 자료는 `dou`. 받는 곳이나 발주기관의 색이 뚜렷하면 그 대표색으로 `deck theme --brand`를 돌려 나온 값을 `deck.json`의 `theme`에 넣는다. 로고 파일에서 색을 읽고, 지어내지 않는다.
+- 테마. 발표하는 쪽의 제품·회사를 소개하는 자료는 발표하는 쪽 대표색, 정해진 색이 없으면 `navy`. 받는 곳이나 발주기관의 색이 뚜렷하면 그 대표색으로 `deck theme --brand`를 돌려 나온 값을 `deck.json`의 `theme`에 넣는다. 로고 파일에서 색을 읽고, 지어내지 않는다.
 - 표지 그림. `data-art`에 `dotwave`(신호, 데이터), `converge`(여러 갈래가 하나로), `orbits`(여러 주체, 제품군), `image`(사진이나 그림 파일) 가운데 하나를 쓴다. 내용에 꼭 맞는 그림이 있으면 `custom`으로 SVG를 직접 그린다(지도 윤곽, 제품 실루엣, 흐름선).
 - 로고. 표지 윗줄에 받는 곳과 만든 곳의 로고를 세로선으로 갈라 나란히 둔다. 짙은 표지 위에서는 `logo-w`로 희게 만든다. 로고 파일이 없으면 이름을 글자로 쓴다. 남의 로고를 그려 내지 않는다.
 
@@ -159,7 +159,7 @@ deck shots <폴더> --only title,kpi   # 고른 장만 1920x1080으로 찍는다
 |---|---|
 | `scripts/deck.py` | `init`, `theme`, `check`, `build`, `audit`, `shots` |
 | `assets/deck.css`, `assets/deck.js`, `assets/shell.html` | 틀. 모든 덱이 같이 쓴다 |
-| `assets/themes.json` | 테마 `dou`, `forest` |
+| `assets/themes.json` | 테마 `navy`, `forest` |
 | `assets/starter/` | `init`이 복사하는 시작 덱 |
 | `assets/vendor/` | Tailwind, Lucide, Pretendard. 라이선스는 `LICENSES.md` |
 | `references/patterns.md` | 장의 틀, 부품, 속성, 글 쓰기 |

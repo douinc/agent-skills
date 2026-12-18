@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """html-deck: 덱 폴더(deck.json, slides.html, 그림)를 파일 하나짜리 HTML 발표 덱으로 만든다.
 
-  deck.py init <폴더> [--title 제목] [--theme dou|forest]   시작 덱을 복사한다
+  deck.py init <폴더> [--title 제목] [--theme navy|forest]   시작 덱을 복사한다
   deck.py theme --brand '#1e77e0' [--accent ..] [--deep ..]  색 한두 개로 테마 값을 만든다
   deck.py check <폴더>                                       글과 자료를 기계로 검사한다
   deck.py build <폴더> [--out 파일] [--no-font]              HTML 한 파일을 만든다
@@ -136,7 +136,7 @@ def load_presets() -> dict:
 def resolve_theme(spec) -> dict:
     presets = load_presets()
     if spec is None:
-        spec = "dou"
+        spec = "navy"
     if isinstance(spec, str):
         if spec not in presets:
             die(f"테마 {spec!r}가 없다. 있는 것: {', '.join(presets)}. 직접 만들려면 deck.py theme를 쓴다.")
@@ -150,7 +150,7 @@ def resolve_theme(spec) -> dict:
         elif "brand" in over and len(over) < len(THEME_KEYS):
             base = derive_theme(over["brand"], over.get("accent"), over.get("deep"))
         else:
-            base = presets["dou"]
+            base = presets["navy"]
     else:
         die("deck.json의 theme은 이름(문자열)이나 색 묶음(객체)이어야 한다.")
     t = {k: base[k] for k in THEME_KEYS}
@@ -594,7 +594,7 @@ CHROME_PATHS = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 
 
 def find_chrome() -> str | None:
-    env = os.environ.get("HTML_DECK_CHROME") or os.environ.get("DOU_DOCS_CHROME")
+    env = os.environ.get("HTML_DECK_CHROME")
     if env:
         return env if Path(env).exists() or shutil.which(env) else None
     for n in CHROME_NAMES:
