@@ -19,24 +19,6 @@
       ]
     },
     {
-      "name": "figma-icons-iconify",
-      "description": "Fetch and insert real SVG icons from Iconify API into Figma designs",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/figma-icons-iconify"
-      ]
-    },
-    {
-      "name": "figma-logos-svgl",
-      "description": "Fetch and insert real SVG brand logos from SVGL API into Figma designs",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/figma-logos-svgl"
-      ]
-    },
-    {
       "name": "writing-project-readme",
       "description": "Write or fully rewrite a project README that covers tech stack, architecture, features, and service description — readable by both non-engineers and developers",
       "source": "./",

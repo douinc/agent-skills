@@ -2,10 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Skills](https://img.shields.io/badge/npx-skills-blue)](https://www.npmjs.com/package/skills)
-[![Figma](https://img.shields.io/badge/Figma-Skills-F24E1E?logo=figma&logoColor=white)](./skills/)
 
 > AI 에이전트를 위한 스킬 모음 — Agent skills for Claude Code, Copilot CLI, Codex, and Gemini CLI.
-> Includes Figma MCP integration skills for icons (Iconify) and logos (SVGL).
 
 ## 설치 / Installation
 
@@ -118,13 +116,6 @@ npx skills add douinc/agent-skills \
   --skill graph-engineering \
   --skill loop-engineering
 ```
-
-### Figma / Icons
-
-| 스킬 | 설명 | 설치 |
-| ---- | ---- | ---- |
-| [figma-icons-iconify](./skills/figma-icons-iconify/) | Fetch real SVG icons from Iconify API for Figma designs (supports Tabler, Lucide, Material Design, and 150+ icon sets) | `npx skills add douinc/agent-skills@figma-icons-iconify` |
-| [figma-logos-svgl](./skills/figma-logos-svgl/) | Fetch real SVG brand/product logos from SVGL API for Figma designs (React, Vercel, Stripe, GitHub, and 500+ brands) | `npx skills add douinc/agent-skills@figma-logos-svgl` |
 
 ### Documentation
 
