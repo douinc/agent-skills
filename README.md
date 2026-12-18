@@ -135,12 +135,6 @@ npx skills add douinc/agent-skills \
 | [release-notes](./skills/release-notes/) | 정식 릴리스 태그 사이의 변경을 PR 본문까지 읽어 사용자가 겪는 변화 단위의 고정 양식 릴리스 노트로 쓰고 GitHub Release 본문에 올림. 재료·뼈대(`init`, 태그 전에는 `--at`), 병합 줄·빠진 PR·범위 밖 PR·복사된 노트 기계 검사(`check`), 본문 교체(`publish`), 쇼케이스 링크(`link`), 지난 릴리스 점검(`audit`), 테스트 채널 노트의 버전별 칸 검사(`check-test`). `release-showcase`와 같은 설정 파일을 쓰고 끝에서 쇼케이스로 넘김 | `npx skills add douinc/agent-skills@release-notes` |
 | [recording-share-html](./skills/recording-share-html/) | 회의·미팅 녹음의 STT 전사를 핵심·결정·할 일·숫자·상대 반응과 원문 전사 탭(찾기·화자 거르기)이 있는 파일 하나짜리 HTML 회의록으로 정리. 정리 지시문(`prompt.md`)·스키마·표준 라이브러리 렌더러(`render.py`) 포함 | `npx skills add douinc/agent-skills@recording-share-html` |
 
-### Observability
-
-| 스킬 | 설명 | 설치 |
-| ---- | ---- | ---- |
-| [langfuse-laravel-ai](./skills/langfuse-laravel-ai/) | `laravel/ai` SDK를 쓰는 Laravel 앱에 Langfuse 트레이싱 연결. `initred/laravel-langfuse` 자동계측 + trace 컨텍스트(session/user/메타데이터) 보강 | `npx skills add douinc/agent-skills@langfuse-laravel-ai` |
-
 ## 새 스킬 만들기 / Contributing
 
 1. `template/SKILL.md`를 참고하여 새 스킬을 만듭니다

@@ -64,15 +64,6 @@
       ]
     },
     {
-      "name": "langfuse-laravel-ai",
-      "description": "Connect Langfuse tracing to a Laravel app using the laravel/ai SDK via initred/laravel-langfuse auto-instrumentation plus trace context enrichment (session/user/metadata)",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/langfuse-laravel-ai"
-      ]
-    },
-    {
       "name": "graph-engineering",
       "description": "Map cross-component dependencies, constraints, decisions, and evidence into durable project knowledge",
       "source": "./",
