@@ -17,7 +17,6 @@ import base64
 import colorsys
 import html
 import json
-import mimetypes
 import os
 import re
 import shutil
@@ -248,25 +247,30 @@ def lucide_pascal(name: str) -> str:
 
 
 def is_local(url: str) -> bool:
-    return bool(url) and not re.match(r"(?i)^(data:|https?:|//|#|mailto:|tel:|blob:|javascript:)", url) and "{{" not in url
+    return bool(url) and not re.match(r"(?i)^(?:[a-z][\w+.-]*:|//|#)", url)
 
 
-MEDIA_TAG = re.compile(r"<(img|video|source|image|audio)\b[^>]*>", re.I)
-MEDIA_ATTR = re.compile(r"""\b(src|poster|href|xlink:href)\s*=\s*"([^"]*)\"""", re.I)
-CSS_URL = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)")
+MEDIA_TAG = re.compile(r"""<(img|video|source|image|audio)\b(?:[^>"']|"[^"]*"|'[^']*')*>""", re.I)
+# 다른 속성 값 안의 src=와 data-src는 건드리지 않는다.
+MEDIA_ATTR = re.compile(r"""(?<!\S)([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
+CSS_URL = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", re.I)
 
 
-def local_refs(deck: Deck) -> list[tuple[str, str]]:
-    """(종류, 경로) 목록. 종류는 태그 이름이나 css."""
-    refs = []
+def media_ref(a: re.Match) -> str:
+    return html.unescape(a[2] or a[3] or a[4] or "").strip()
+
+
+def asset_path(deck: Deck, ref: str) -> Path:
+    return deck.dir / ref.split("?")[0].split("#")[0]
+
+
+def media_refs(deck: Deck):
     for tag in MEDIA_TAG.finditer(deck.html):
-        for a in MEDIA_ATTR.finditer(tag.group(0)):
-            if is_local(a.group(2)):
-                refs.append((tag.group(1).lower() + ":" + a.group(1).lower(), a.group(2)))
+        for a in MEDIA_ATTR.finditer(tag[0]):
+            if a[1].lower() in ("src", "poster", "href", "xlink:href", "srcset"):
+                yield tag[1].lower() + ":" + a[1].lower(), media_ref(a)
     for u in CSS_URL.finditer(deck.css):
-        if is_local(u.group(2)):
-            refs.append(("css", u.group(2)))
-    return refs
+        yield "css", u[2].strip()
 
 
 # ───────────────────────── check ─────────────────────────
@@ -289,6 +293,18 @@ def run_check(deck: Deck, strict: bool = False) -> tuple[list[str], list[str]]:
         if not ok:
             warn.append(f"테마 대비가 낮다: {name} {ratio:.2f} (기준 {need})")
 
+    if strict:
+        starter = ASSETS / "starter"
+        sample = json.loads((starter / "deck.json").read_text(encoding="utf-8"))
+        for key in ("title", "description"):
+            if cfg.get(key) == sample[key]:
+                err.append(f"deck.json: 시작 덱의 {key}을 바꾼다.")
+        if re.search(r">\s*덱 제목\s*<", deck.html):
+            err.append("시작 덱의 표지나 맺음에 남은 ‘덱 제목’을 바꾼다.")
+        if hud.get("footer") == sample["hud"]["footer"]:
+            err.append("deck.json: 시작 덱의 hud.footer를 바꾼다.")
+        sample_notes = set(re.findall(r'<aside class="nt">(.*?)</aside>',
+                                      (starter / "slides.html").read_text(encoding="utf-8"), re.S))
     slides = deck.slides()
     if not slides:
         err.append("장이 없다. <section class=\"slide\" id=\"…\">로 장을 만든다.")
@@ -298,7 +314,6 @@ def run_check(deck: Deck, strict: bool = False) -> tuple[list[str], list[str]]:
     icons = lucide_names()
     hooks = BUILTIN_HOOKS | set(re.findall(r"\b([A-Za-z_]\w*)\s*(?:\(\s*\w+\s*,\s*\w+\s*\)\s*\{|:\s*(?:function|\())", deck.js))
     minfont = int(cfg.get("minFont", 18))
-    seen: dict[str, int] = {}
     used_sections = set()
     all_ids = re.findall(r"""\bid\s*=\s*["']([^"']+)["']""", deck.html)
     for d in {i for i in all_ids if all_ids.count(i) > 1}:
@@ -310,7 +325,6 @@ def run_check(deck: Deck, strict: bool = False) -> tuple[list[str], list[str]]:
             err.append(f"{where}: id가 없다. 주소와 전체 장 보기가 id를 쓴다.")
         elif not re.fullmatch(r"[A-Za-z][\w-]*", sid):
             err.append(f"{where}: id는 영문자로 시작하고 영문·숫자·-·_만 쓴다.")
-        seen[sid] = seen.get(sid, 0) + 1
         if not a.get("data-t", "").strip():
             err.append(f"{where}: data-t(장 이름)가 없다. 전체 장 보기와 노트의 '다음'에 나온다.")
         y = a.get("data-y")
@@ -331,6 +345,8 @@ def run_check(deck: Deck, strict: bool = False) -> tuple[list[str], list[str]]:
         note = re.search(r"<aside\b[^>]*class=\"[^\"]*\bnt\b[^\"]*\"[^>]*>(.*?)</aside>", body, re.S)
         if not note or not visible_text("<p>" + note.group(1) + "</p>"):
             (err if strict else warn).append(f"{where}: 발표자 노트(<aside class=\"nt\">)가 없다.")
+        elif strict and note[1].strip() in sample_notes:
+            err.append(f"{where}: 시작 덱의 예시 노트를 실제 발표 내용으로 바꾼다.")
         if "data-links" in a:
             try:
                 pairs = json.loads(a["data-links"])
@@ -379,22 +395,33 @@ def run_check(deck: Deck, strict: bool = False) -> tuple[list[str], list[str]]:
         if k not in used_sections:
             warn.append(f"deck.json의 sections.{k}를 쓰는 장이 없다.")
 
-    for kind, ref in local_refs(deck):
-        p = (deck.dir / ref.split("?")[0].split("#")[0])
-        if not p.is_file():
+    if re.search(r"@import\b", deck.css, re.I):
+        err.append("deck.css의 @import 대신 필요한 스타일을 직접 넣는다.")
+    if re.search(r"""\bstyle\s*=\s*(?:"[^"]*\burl\(|'[^']*\burl\()""", deck.html, re.I):
+        err.append("style 속성의 url()은 deck.css로 옮긴다.")
+    for kind, ref in media_refs(deck):
+        if kind.endswith(":srcset"):
+            err.append("srcset은 파일에 담지 못한다. img src를 쓴다.")
+            continue
+        if ref.lower().startswith(("data:", "#")):
+            continue
+        if not is_local(ref):
+            err.append(f"오프라인에서 쓸 수 없는 자료다: {ref[:70]} ({kind}). 덱 폴더에 저장한다.")
+            continue
+        p = asset_path(deck, ref)
+        if not p.resolve().is_relative_to(deck.dir) or Path(ref).is_absolute():
+            err.append(f"덱 폴더 안의 상대 경로로 쓴다: {ref}")
+        elif kind == "source:src" and p.suffix.lower() in (".mp4", ".webm", ".mov"):
+            err.append('<source> 대신 <video src="파일">로 쓴다.')
+        elif not p.is_file():
             err.append(f"자료 파일이 없다: {ref} ({kind})")
         elif p.suffix.lower() not in MIME:
             err.append(f"넣을 수 없는 파일 종류다: {ref}. {', '.join(sorted(MIME))} 가운데 하나를 쓴다.")
         elif p.stat().st_size > 12 * 1024 * 1024:
             warn.append(f"{ref}가 {p.stat().st_size / 1048576:.1f}MB다. 결과 파일이 무거워진다. 줄이거나 자른다.")
     for tag in MEDIA_TAG.finditer(deck.html):
-        for a in MEDIA_ATTR.finditer(tag.group(0)):
-            if re.match(r"(?i)^(https?:)?//", a.group(2)):
-                warn.append(f"바깥 주소의 자료다: {a.group(2)[:70]}. 인터넷이 없는 발표장에서는 보이지 않는다. 파일로 받아 넣는다.")
         if tag.group(1).lower() == "img" and not re.search(r"\balt\s*=", tag.group(0)):
             warn.append(f"alt가 없는 그림이 있다: {tag.group(0)[:70]}")
-        if tag.group(1).lower() == "source" and re.search(r"""src\s*=\s*"[^"]*\.(mp4|webm|mov)\"""", tag.group(0), re.I):
-            err.append("<source>로 넣은 영상은 파일에 담지 못한다. <video src=\"파일\">로 쓴다.")
     return err, warn
 
 
@@ -445,7 +472,21 @@ def font_css(used: set[int]) -> tuple[str, int, int]:
     return "".join(keep), len(keep), len(faces)
 
 
-def build(deck: Deck, out: Path, embed_font: bool = True) -> dict:
+def build(deck: Deck, out: Path, embed_font: bool | None = True) -> dict:
+    if out.suffix.lower() not in (".html", ".htm") or out == deck.dir / "slides.html" or out.parent == deck.dir / "slides":
+        die("결과는 slides.html과 slides/ 밖에 별도 HTML 파일로 저장한다.")
+    if out.exists() and any(out.samefile(f) for f in deck.slide_files):
+        die("원본 장 파일을 덮어쓸 수 없다.")
+    # audit와 shots는 직전 빌드의 글꼴 옵션을 유지한다.
+    if out.is_file():
+        with out.open("rb") as f:
+            header = f.read(65536)
+        if b'<meta name="generator" content="html-deck">' not in header:
+            die(f"기존 파일을 보호하기 위해 중단했다. 다른 HTML 경로를 지정한다: {out}")
+        if embed_font is None:
+            embed_font = b"<!-- html-deck:no-font -->" not in header
+    elif embed_font is None:
+        embed_font = True
     slides_html = deck.html
     custom_css = deck.css
     blobs: list[str] = []
@@ -454,7 +495,7 @@ def build(deck: Deck, out: Path, embed_font: bool = True) -> dict:
 
     def uri(ref: str) -> str:
         if ref not in cache:
-            cache[ref] = data_uri(deck.dir / ref.split("?")[0].split("#")[0])
+            cache[ref] = data_uri(asset_path(deck, ref))
         return cache[ref]
 
     def fix_tag(m: re.Match) -> str:
@@ -463,10 +504,10 @@ def build(deck: Deck, out: Path, embed_font: bool = True) -> dict:
 
         def fix_attr(a: re.Match) -> str:
             nonlocal vids
-            attr, ref = a.group(1).lower(), a.group(2)
-            if not is_local(ref):
+            attr, ref = a[1].lower(), media_ref(a)
+            if attr not in ("src", "poster", "href", "xlink:href") or not is_local(ref):
                 return a.group(0)
-            p = deck.dir / ref.split("?")[0].split("#")[0]
+            p = asset_path(deck, ref)
             if name == "video" and attr == "src":
                 vids += 1
                 vid = f"v{vids}"
@@ -477,7 +518,7 @@ def build(deck: Deck, out: Path, embed_font: bool = True) -> dict:
         return MEDIA_ATTR.sub(fix_attr, tag)
 
     slides_html = MEDIA_TAG.sub(fix_tag, slides_html)
-    custom_css = CSS_URL.sub(lambda u: f"url({uri(u.group(2))})" if is_local(u.group(2)) else u.group(0), custom_css)
+    custom_css = CSS_URL.sub(lambda u: f"url({uri(u[2].strip())})" if is_local(u[2].strip()) else u.group(0), custom_css)
 
     shell = (ASSETS / "shell.html").read_text(encoding="utf-8")
     base_css = (ASSETS / "deck.css").read_text(encoding="utf-8")
@@ -508,8 +549,16 @@ def build(deck: Deck, out: Path, embed_font: bool = True) -> dict:
     }
     doc = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: parts[m.group(1)], shell)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(doc, encoding="utf-8")
-    return {"out": out, "bytes": len(doc.encode("utf-8")), "fonts": (kept, total), "assets": len(cache), "videos": vids,
+    if not embed_font:
+        doc = doc.replace("<head>", "<head><!-- html-deck:no-font -->", 1)
+    # 파일 삭제나 수정 시각이 같은 자료 교체도 반영한다.
+    content = doc.encode("utf-8")
+    if not out.is_file() or out.read_bytes() != content:
+        with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+            staged = Path(tmp) / out.name
+            staged.write_bytes(content)
+            staged.replace(out)
+    return {"out": out, "bytes": len(content), "fonts": (kept, total), "assets": len(cache), "videos": vids,
             "slides": len(deck.slides())}
 
 
@@ -569,7 +618,10 @@ def chrome_run(chrome: str, extra: list[str], url: str, w: int = 1920, h: int = 
         cmd = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
                "--mute-audio", "--force-device-scale-factor=1", f"--user-data-dir={prof}", f"--window-size={w},{h}",
                f"--virtual-time-budget={budget}", "--run-all-compositor-stages-before-draw", *extra, url]
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            die(f"Chrome을 실행하지 못했다: {e}")
 
 
 def need_chrome() -> str:
@@ -582,16 +634,12 @@ def need_chrome() -> str:
 
 def built_file(deck: Deck, args) -> Path:
     out = Path(args.out).resolve() if getattr(args, "out", None) else deck.out
-    src_time = max([f.stat().st_mtime for f in deck.slide_files] + [(deck.dir / "deck.json").stat().st_mtime] +
-                   [(deck.dir / n).stat().st_mtime for n in ("deck.css", "deck.js") if (deck.dir / n).is_file()])
-    if not out.is_file() or out.stat().st_mtime < src_time:
-        err, _ = run_check(deck, False)
-        if err:
-            for e in err:
-                print(f"오류  {e}")
-            die("오류가 있어 만들지 못했다.")
-        build(deck, out)
-        print(f"먼저 만들었다: {out}")
+    err, _ = run_check(deck)
+    if err:
+        for e in err:
+            print(f"오류  {e}")
+        die("오류가 있어 만들지 못했다.")
+    build(deck, out, embed_font=None)
     return out
 
 
@@ -611,7 +659,9 @@ def cmd_audit(args) -> int:
         if r.stderr.strip():
             print(r.stderr.strip()[-600:])
         return 2
-    rows = json.loads(html.unescape(m.group(1)))
+    rows = json.loads(m.group(1))
+    if r.returncode or [row["id"] for row in rows] != [s["id"] for s in deck.slides()]:
+        die("Chrome 점검이 끝나지 않았거나 장 목록이 다르다. 다시 빌드하고 확인한다.")
     hard = soft = 0
     for row in rows:
         if not row["issues"]:
@@ -637,47 +687,51 @@ def cmd_shots(args) -> int:
     dest.mkdir(parents=True, exist_ok=True)
     slides = deck.slides()
     if args.grid:
-        per = 9
-        pages = (len(slides) + per - 1) // per
-        for p in range(pages):
-            png = dest / f"grid-{p + 1}.png"
-            chrome_run(chrome, [f"--screenshot={png}"], out.as_uri() + f"?shot&grid={p + 1}", budget=7000)
-            print(png if png.is_file() else f"찍지 못했다: {png}")
-        return 0
-    only = set(args.only.split(",")) if args.only else None
-    n = 0
-    for i, s in enumerate(slides, 1):
-        if only and s["id"] not in only and str(i) not in only:
-            continue
-        png = dest / f"{i:02d}-{s['id']}.png"
-        chrome_run(chrome, [f"--screenshot={png}"], out.as_uri() + "?shot#" + s["id"], budget=5000)
-        if png.is_file():
-            n += 1
-            print(png)
-        else:
-            print(f"찍지 못했다: {s['id']}")
-    print(f"\n{n}장을 찍었다: {dest}")
-    return 0
+        jobs = [(f"grid-{p}.png", f"?shot&grid={p}") for p in range(1, (len(slides) + 8) // 9 + 1)]
+    else:
+        only = {x.strip() for x in args.only.split(",")} if args.only is not None else None
+        if only:
+            unknown = only - {s["id"] for s in slides} - {str(i) for i in range(1, len(slides) + 1)}
+            if unknown:
+                die(f"장 id나 번호를 확인한다: {sorted(unknown)}")
+        jobs = [(f"{i:02d}-{s['id']}.png", "?shot#" + s["id"]) for i, s in enumerate(slides, 1)
+                if not only or s["id"] in only or str(i) in only]
+    failed = 0
+    with tempfile.TemporaryDirectory(dir=dest) as tmp:
+        for filename, query in jobs:
+            png = Path(tmp) / filename
+            result = chrome_run(chrome, [f"--screenshot={png}"], out.as_uri() + query,
+                                budget=7000 if args.grid else 5000)
+            if result.returncode or not png.is_file() or not png.stat().st_size:
+                failed += 1
+                print(f"찍지 못했다: {filename} {result.stderr.strip()[-300:]}", file=sys.stderr)
+                continue
+            png.replace(dest / filename)
+            print(dest / filename)
+    return 1 if failed else 0
 
 
 # ───────────────────────── init, theme ─────────────────────────
 
 def cmd_init(args) -> int:
     dest = Path(args.folder).resolve()
-    if (dest / "deck.json").exists() and not args.force:
-        die(f"{dest / 'deck.json'}가 이미 있다. 덮어쓰려면 --force를 준다.")
-    dest.mkdir(parents=True, exist_ok=True)
-    for f in sorted((ASSETS / "starter").rglob("*")):
-        if f.is_file():
-            t = dest / f.relative_to(ASSETS / "starter")
-            t.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(f, t)
+    if args.theme:
+        resolve_theme(args.theme)
+    starter = ASSETS / "starter"
+    copies = [(f, dest / f.relative_to(starter)) for f in sorted(starter.rglob("*")) if f.is_file()]
+    for _, target in copies:
+        if not target.resolve().is_relative_to(dest):
+            die(f"덱 폴더 밖으로 연결된 경로다: {target}")
+        if target.exists() and not args.force:
+            die(f"{target}가 이미 있다. 덮어쓰려면 --force를 준다.")
+    for source, target in copies:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
     cfg = json.loads((dest / "deck.json").read_text(encoding="utf-8"))
     if args.title:
         cfg["title"] = args.title
         cfg.setdefault("hud", {})["title"] = args.title
     if args.theme:
-        resolve_theme(args.theme)
         cfg["theme"] = args.theme
     (dest / "deck.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"시작 덱을 만들었다: {dest}")
@@ -716,7 +770,7 @@ def main() -> int:
     p.add_argument("--brand"); p.add_argument("--accent"); p.add_argument("--deep"); p.add_argument("--list", action="store_true")
     p.set_defaults(fn=cmd_theme)
     p = sub.add_parser("check", help="글과 자료를 검사한다")
-    p.add_argument("folder"); p.add_argument("--strict", action="store_true", help="노트 없는 장과 TODO를 오류로 본다")
+    p.add_argument("folder"); p.add_argument("--strict", action="store_true", help="노트 누락, TODO, 시작 덱 예시도 오류로 본다")
     p.set_defaults(fn=cmd_check)
     p = sub.add_parser("build", help="HTML 한 파일을 만든다")
     p.add_argument("folder"); p.add_argument("--out"); p.add_argument("--no-font", action="store_true")
@@ -725,7 +779,10 @@ def main() -> int:
     p.add_argument("folder"); p.add_argument("--out")
     p.set_defaults(fn=cmd_audit)
     p = sub.add_parser("shots", help="장마다 PNG로 찍는다")
-    p.add_argument("folder"); p.add_argument("--out"); p.add_argument("--dir"); p.add_argument("--only"); p.add_argument("--grid", action="store_true")
+    p.add_argument("folder"); p.add_argument("--out"); p.add_argument("--dir")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--only")
+    mode.add_argument("--grid", action="store_true")
     p.set_defaults(fn=cmd_shots)
     args = ap.parse_args()
     return args.fn(args)
