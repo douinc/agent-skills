@@ -1,0 +1,269 @@
+<!-- 표지: 왼쪽에 로고·행사·제목, 오른쪽에 그림(data-art). 그림과 색은 내용과 받는 곳에 맞춰 바꾼다 -->
+<section class="slide cover" id="title" data-t="표지" data-tr="iris" data-bg="0" data-hud="off">
+ <div class="art" data-art="dotwave"></div>
+ <div class="absolute left-[120px] top-[96px] flex items-center gap-[30px]"><img src="img/logo.svg" alt="회사 이름" class="h-[44px] logo-w"><span class="w-px h-[34px] bg-white/30"></span><span class="text-[30px] font-extrabold text-white/90 tracking-[-.02em]">받는 곳</span></div>
+ <div class="absolute left-[120px] top-[260px] w-[1000px]">
+  <p class="text-[26px] font-bold text-tint m-0 mb-[22px] tracking-[.02em]">행사 이름 · 자료 종류</p>
+  <p class="text-[36px] font-semibold text-white/80 leading-[1.4] m-0 mb-[18px]">제목 위에 붙는 한 줄</p>
+  <h1 class="rise text-[150px] font-extrabold leading-[1] tracking-[-.055em] text-white m-0">덱 제목</h1>
+  <p class="text-[42px] font-extrabold leading-[1.3] tracking-[-.035em] mt-[38px] mb-0 text-white">이 덱이 말하려는 한 문장</p>
+ </div>
+ <div class="absolute left-[120px] right-[120px] bottom-[90px] pt-[22px] border-0 border-t-[1.5px] border-solid border-white/25 flex justify-between items-end text-[24px] text-white/75">
+  <div><b class="text-white text-[28px]">2026. 1. 1.</b><span class="ml-[22px]">장소</span><span class="ml-[22px]">회사 이름</span></div>
+ </div>
+<aside class="nt">여는 말. 오늘 무엇을 어떤 순서로 말할지 두세 문장으로 적는다.
+N을 누르면 이 노트가 보인다.</aside>
+</section>
+
+<!-- 요지: 제목 한 문장 + 카드 세 장. 숫자는 cnt로 올라간다 -->
+<section class="slide" id="summary" data-y="in" data-t="요지" data-bg="1">
+<p class="eb">요지</p>
+<h2 class="t rise" style="font-size:64px;max-width:1600px;margin-bottom:56px">제목은 <span class="hl">결론을 문장으로</span> 쓰고,<br>카드는 그 근거 세 가지를 보인다</h2>
+<div class="grid grid-cols-3 gap-[30px] stg">
+ <div class="gl dk p-[38px] min-h-[400px] flex flex-col"><div class="ic mb-[26px]"><i data-lucide="messages-square"></i></div><div class="big"><span class="cnt" data-to="24">24</span><small>개</small></div><h3 class="text-[32px] font-extrabold leading-[1.3] mt-[18px] mb-[10px]">가장 큰 숫자</h3><div class="k mt-auto">숫자가 어디서 나왔는지 한 줄</div></div>
+ <div class="gl br p-[38px] min-h-[400px] flex flex-col"><div class="ic mb-[26px]"><i data-lucide="layers"></i></div><div class="big"><span class="cnt" data-to="6">6</span><small>개 주제</small></div><h3 class="text-[32px] font-extrabold leading-[1.3] mt-[18px] mb-[10px]">둘째 근거</h3><div class="k mt-auto">설명 한 줄</div></div>
+ <div class="gl p-[38px] min-h-[400px] flex flex-col"><div class="ic mb-[26px]"><i data-lucide="target"></i></div><div class="big" style="font-size:80px">낱말</div><h3 class="text-[32px] font-extrabold leading-[1.3] mt-[18px] mb-[10px]">셋째 근거</h3><div class="k mt-auto"><span class="ckp">확인 중</span>아직 정해지지 않은 것은 이렇게 표시</div></div>
+</div>
+<aside class="nt">카드 세 장을 왼쪽부터 읽는다. 짙은 카드(gl dk)가 가장 먼저 눈에 들어오므로 가장 중요한 것을 둔다.</aside>
+</section>
+
+<!-- 둘을 견주기: 제품 둘, 이전과 이후, 우리와 상대 -->
+<section class="slide" id="compare" data-y="in" data-t="둘을 견주기" data-bg="2">
+<p class="eb">둘을 견주기</p>
+<h2 class="t">앞에는 <span class="hl">이것</span>, 뒤에는 <span class="hl">저것</span></h2>
+<div class="relative grid grid-cols-2 gap-[60px] mt-[24px] stg">
+ <div class="gl prod">
+  <div class="when">먼저</div>
+  <h3>첫째<small>한 줄 설명</small></h3>
+  <ul>
+   <li><b>하는 일</b><span>무엇을 하는지 한 문장</span></li>
+   <li><b>효과</b><span>그래서 무엇이 달라지는지</span></li>
+   <li><b>쓰는 사람</b><span>누가 쓰는지</span></li>
+  </ul>
+ </div>
+ <div class="gl br prod">
+  <div class="when">다음</div>
+  <h3>둘째<small>한 줄 설명</small></h3>
+  <ul>
+   <li><b>하는 일</b><span>무엇을 하는지 한 문장</span></li>
+   <li><b>효과</b><span>그래서 무엇이 달라지는지</span></li>
+   <li><b>쓰는 사람</b><span>누가 쓰는지</span></li>
+  </ul>
+ </div>
+ <div class="arrow-flow"><i data-lucide="arrow-right"></i></div>
+</div>
+<aside class="nt">같은 항목을 같은 순서로 두어 한 줄씩 견주게 한다.</aside>
+</section>
+
+<!-- 기능 카드 넷 + 한 번 넘기면 나오는 짙은 띠(data-b="1") -->
+<section class="slide" id="features" data-y="in" data-t="기능 카드" data-bg="3">
+<p class="eb">기능 카드</p>
+<h2 class="t">네 가지를 나란히, 마지막 한 가지는 넘겨서</h2>
+<div class="grid grid-cols-4 gap-[22px] mt-[24px] stg">
+ <div class="gl devc"><div class="ic dk"><i data-lucide="monitor"></i></div><h3>첫째</h3><p>두세 줄로 설명한다. 한 카드에 한 가지만 쓴다</p></div>
+ <div class="gl devc"><div class="ic"><i data-lucide="smartphone"></i></div><h3>둘째</h3><p>두세 줄로 설명한다</p></div>
+ <div class="gl devc"><div class="ic"><i data-lucide="watch"></i></div><h3>셋째</h3><p>두세 줄로 설명한다</p></div>
+ <div class="gl devc"><div class="ic"><i data-lucide="globe"></i></div><h3>넷째</h3><p>두세 줄로 설명한다</p></div>
+</div>
+<div class="gl dk mt-[26px] p-[28px_36px] flex items-center gap-[26px]" data-b="1"><div class="ic"><i data-lucide="sparkles"></i></div><div><b class="text-[32px]">넘기면 나오는 한 가지</b><p class="m-0 mt-[4px] text-[25px] text-white/80">data-b="1"을 붙인 것은 한 번 더 넘겨야 보인다</p></div><span class="ml-auto pill w">짧은 꼬리표</span></div>
+<aside class="nt">카드 넷을 먼저 말한다.
+(다음) 한 번 넘기면 아래 띠가 나온다. 노트에는 넘기는 자리를 "(다음)"으로 적는다.</aside>
+</section>
+
+<!-- 숫자판: 큰 숫자 여럿. 짙은 카드로 가장 중요한 것을 가른다 -->
+<section class="slide" id="kpi" data-y="in" data-t="숫자판" data-bg="4">
+<p class="eb">숫자판</p>
+<h2 class="t">숫자로 먼저 보이기</h2>
+<div class="grid grid-cols-4 gap-[20px] mt-[26px] stg">
+ <div class="gl dk p-[30px_32px] min-h-[330px] flex flex-col"><div class="flex justify-between items-start"><div class="big">약 <span class="cnt" data-to="15">15</span><small>곳</small></div><i data-lucide="hospital" class="text-tint w-[40px] h-[40px]"></i></div><div class="mt-auto text-[27px] font-bold">숫자의 이름</div><div class="k">범위나 기준</div></div>
+ <div class="gl dk p-[30px_32px] min-h-[330px] flex flex-col"><div class="flex justify-between items-start"><div class="big"><span class="cnt" data-to="1">1</span><small>만 건+</small></div><i data-lucide="file-check-2" class="text-tint w-[40px] h-[40px]"></i></div><div class="mt-auto text-[27px] font-bold">숫자의 이름</div><div class="k">범위나 기준</div></div>
+ <div class="gl p-[30px_32px] min-h-[330px] flex flex-col"><div class="flex justify-between items-start"><div class="big"><span class="cnt" data-to="300">300</span><small>종+</small></div><i data-lucide="file-text" class="text-brand w-[40px] h-[40px]"></i></div><div class="mt-auto text-[27px] font-bold">숫자의 이름</div><div class="k">범위나 기준</div></div>
+ <div class="gl p-[30px_32px] min-h-[330px] flex flex-col"><div class="flex justify-between items-start"><div class="big"><span class="cnt" data-to="60">60</span><small>개+</small></div><i data-lucide="languages" class="text-brand w-[40px] h-[40px]"></i></div><div class="mt-auto text-[27px] font-bold">숫자의 이름</div><div class="k">범위나 기준</div></div>
+</div>
+<div class="grid grid-cols-2 gap-[20px] mt-[22px] stg">
+ <div class="gl br p-[30px_36px] flex items-center gap-[24px]"><div class="ic dk"><i data-lucide="graduation-cap"></i></div><div><b class="text-[30px]">숫자가 아닌 실적 한 줄</b><div class="k">덧붙이는 설명</div></div></div>
+ <div class="gl br p-[30px_36px] flex items-center gap-[24px]"><div class="ic dk"><i data-lucide="handshake"></i></div><div><b class="text-[30px]">숫자가 아닌 실적 한 줄</b><div class="k">덧붙이는 설명</div></div></div>
+</div>
+<p class="src">근거: 숫자의 출처와 기준일</p>
+<aside class="nt">숫자는 출처가 있는 것만 쓴다. 출처는 왼쪽 아래 근거 줄(src)에 적는다.</aside>
+</section>
+
+<!-- 간지: 색 면 가득. deep, brandbg, accentbg 가운데 골라 번갈아 쓴다 -->
+<section class="slide div deep" id="div1" data-t="본론" data-tr="beam" data-bg="5">
+<div class="sheet glowsheet"></div>
+<div class="num">PART 1</div>
+<h1 class="rise">본론</h1>
+<p class="lede rise">이 부에서 다룰 것 · 가운뎃점으로 · 나열한다</p>
+<aside class="nt">부가 바뀌는 자리. 다음 몇 장에서 무엇을 볼지 한 문장으로 말한다.</aside>
+</section>
+
+<!-- 질문과 답 카드 셋(qgrid c3). 답은 먼저, 요점(pt)은 넘겨서 -->
+<section class="slide" id="qa3" data-y="body" data-t="질문과 답 ①" data-bg="0">
+<p class="eb">질문과 답<span class="secno">Q1–Q3</span></p>
+<div class="grow qgrid c3 stg">
+ <div class="gl qc"><div class="qh"><span class="qn">Q1</span><div class="qq">실제로 받은 질문을 그대로 쓴다</div></div><p class="qa" data-label="답">그 자리에서 한 답을 두세 문장으로 쓴다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>듣는 사람이 가져갈 한 가지. 넘겨야 나온다.</div></div></div>
+ <div class="gl qc"><div class="qh"><span class="qn">Q2</span><div class="qq">둘째 질문</div></div><p class="qa" data-label="답">답을 쓴다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>한 줄 요점.</div></div></div>
+ <div class="gl qc"><div class="qh"><span class="qn">Q3</span><div class="qq">셋째 질문</div></div><p class="qa" data-label="답">답을 쓴다.</p><div class="pt ck" data-b="1"><i data-lucide="triangle-alert"></i><div><b>요점</b><span class="ckp">확인 중</span>아직 확인하지 못한 것은 노란 요점(pt ck)으로 쓴다.</div></div></div>
+</div>
+<aside class="nt">Q1. 질문을 읽고 답을 말한다.
+(다음) 요점 세 개가 함께 나온다. 노란 표시는 아직 확인 중인 것.</aside>
+</section>
+
+<!-- 질문과 답 카드 넷(qgrid c2 r2). 한 개면 c1, 두 개면 c2 -->
+<section class="slide" id="qa4" data-y="body" data-t="질문과 답 ②" data-bg="1">
+<p class="eb">질문과 답<span class="secno">Q4–Q7</span></p>
+<div class="grow qgrid c2 r2 stg">
+ <div class="gl qc"><div class="qh"><span class="qn">Q4</span><div class="qq">넷째 질문</div></div><p class="qa" data-label="답">답을 쓴다. 한 장에 네 개까지만 넣는다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>한 줄 요점.</div></div></div>
+ <div class="gl qc"><div class="qh"><span class="qn">Q5</span><div class="qq">다섯째 질문</div></div><p class="qa" data-label="답">답을 쓴다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>한 줄 요점.</div></div></div>
+ <div class="gl qc"><div class="qh"><span class="qn">Q6</span><div class="qq">여섯째 질문</div></div><p class="qa" data-label="답">답을 쓴다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>한 줄 요점.</div></div></div>
+ <div class="gl qc"><div class="qh"><span class="qn">Q7</span><div class="qq">일곱째 질문</div></div><p class="qa" data-label="답">답을 쓴다.</p><div class="pt" data-b="1"><i data-lucide="target"></i><div><b>요점</b>한 줄 요점.</div></div></div>
+</div>
+<aside class="nt">네 개를 차례로 읽는다. 다섯 개가 넘으면 장을 나눈다.</aside>
+</section>
+
+<!-- 단계 흐름(data-hook="flow"): 넘길 때마다 다음 단계가 켜진다 -->
+<section class="slide" id="flow" data-y="body" data-t="단계 흐름" data-hook="flow" data-bg="2">
+<p class="eb">단계 흐름</p>
+<h2 class="t">처음부터 끝까지 <span class="hl">한 줄로</span></h2>
+<div class="relative mt-[60px] h-[330px]">
+ <div class="rail"></div><div class="tok"></div>
+ <div class="absolute inset-x-0 top-0 grid grid-cols-5">
+  <div class="s text-center px-[8px]" data-b="1"><div class="dot"><i data-lucide="mic"></i></div><b class="block text-[28px]">첫 단계</b><span class="block text-[24px] text-body mt-[6px]">누가 무엇을</span></div>
+  <div class="s text-center px-[8px]" data-b="1"><div class="dot"><i data-lucide="search"></i></div><b class="block text-[28px]">둘째 단계</b><span class="block text-[24px] text-body mt-[6px]">누가 무엇을</span></div>
+  <div class="s text-center px-[8px]" data-b="2"><div class="dot"><i data-lucide="send"></i></div><b class="block text-[28px]">셋째 단계</b><span class="block text-[24px] text-body mt-[6px]">누가 무엇을</span></div>
+  <div class="s text-center px-[8px]" data-b="2"><div class="dot"><i data-lucide="reply"></i></div><b class="block text-[28px]">넷째 단계</b><span class="block text-[24px] text-body mt-[6px]">누가 무엇을</span></div>
+  <div class="s text-center px-[8px]" data-b="3"><div class="dot"><i data-lucide="check"></i></div><b class="block text-[28px]">끝</b><span class="block text-[24px] text-body mt-[6px]">무엇이 남는지</span></div>
+ </div>
+</div>
+<div class="grid grid-cols-3 gap-[22px]">
+ <div class="gl p-[24px_28px]" data-b="1"><b class="text-[27px] block mb-[4px]">첫 묶음</b><span class="text-[24px] text-body">1~2단계에서 일어나는 일</span></div>
+ <div class="gl p-[24px_28px]" data-b="2"><b class="text-[27px] block mb-[4px]">둘째 묶음</b><span class="text-[24px] text-body">3~4단계에서 일어나는 일</span></div>
+ <div class="gl br p-[24px_28px]" data-b="3"><b class="text-[27px] block mb-[4px]">결과</b><span class="text-[24px] text-body">끝나고 남는 것</span></div>
+</div>
+<aside class="nt">처음에는 레일만 보인다.
+(다음) 1~2단계. (다음) 3~4단계. (다음) 끝.</aside>
+</section>
+
+<!-- 연결 그림(data-links): 상자 id를 짝지으면 곡선이 그려진다 -->
+<section class="slide" id="link" data-y="body" data-t="연결 그림" data-links='[["#a1","#hub"],["#a2","#hub"],["#a3","#hub"],["#hub","#o1"],["#hub","#o2"]]' data-bg="3">
+<p class="eb">연결 그림</p>
+<h2 class="t">여러 곳에서 들어와 <span class="hl">한 곳을 거쳐</span> 나간다</h2>
+<div class="relative grid grid-cols-[1fr_.8fr_1fr] gap-[120px] items-center h-[440px] mt-[24px]">
+ <svg class="lk" aria-hidden="true"></svg>
+ <div class="grid gap-[16px] stg">
+  <div class="gl p-[18px_22px] flex items-center gap-[16px]" id="a1"><div class="ic s"><i data-lucide="building-2"></i></div><div class="flex-1"><b class="text-[27px] block">들어오는 곳 1</b><span class="text-[22px] text-mute">종류</span></div><span class="st ok">연동</span></div>
+  <div class="gl p-[18px_22px] flex items-center gap-[16px]" id="a2"><div class="ic s"><i data-lucide="building-2"></i></div><div class="flex-1"><b class="text-[27px] block">들어오는 곳 2</b><span class="text-[22px] text-mute">종류</span></div><span class="st ok">연동</span></div>
+  <div class="gl p-[18px_22px] flex items-center gap-[16px]" id="a3"><div class="ic s"><i data-lucide="building-2"></i></div><div class="flex-1"><b class="text-[27px] block">들어오는 곳 3</b><span class="text-[22px] text-mute">종류</span></div><span class="st no">예정</span></div>
+ </div>
+ <div class="gl dk p-[34px_24px] text-center" id="hub"><div class="ic mx-auto mb-[14px]"><i data-lucide="plug-zap"></i></div><b class="text-[34px] block">가운데</b><span class="text-[23px] text-white/80 leading-[1.4] block mt-[6px]">여기서 하는 일</span></div>
+ <div class="grid gap-[16px] stg">
+  <div class="gl p-[18px_22px] flex items-center gap-[14px]" id="o1"><div class="ic s"><i data-lucide="layout-dashboard"></i></div><div><b class="text-[25px] block">나가는 곳 1</b><span class="text-[22px] text-mute">무엇으로 쓰이는지</span></div></div>
+  <div class="gl p-[18px_22px] flex items-center gap-[14px]" id="o2"><div class="ic s"><i data-lucide="chart-column"></i></div><div><b class="text-[25px] block">나가는 곳 2</b><span class="text-[22px] text-mute">무엇으로 쓰이는지</span></div></div>
+ </div>
+</div>
+<aside class="nt">왼쪽에서 오른쪽으로 읽는다. 선은 상자 자리에 맞춰 저절로 그려진다.</aside>
+</section>
+
+<!-- 화면 캡처(win) + 오른쪽 설명. 그림 대신 <video src="…" muted loop playsinline>도 된다 -->
+<section class="slide" id="screen" data-y="body" data-t="실제 화면" data-tr="iris" data-bg="4">
+<p class="eb">실제 화면</p>
+<h2 class="t">말로 설명하지 않고 <span class="hl">화면으로</span> 보인다</h2>
+<div class="grid grid-cols-[1000px_1fr] gap-[36px] mt-[20px] items-start">
+ <div class="gl win"><div class="bar"><i></i><i></i><i></i><span>서비스 이름 · 화면 이름 · 실제 화면</span></div><img src="img/screen.svg" alt="서비스 화면 캡처"></div>
+ <div class="grid gap-[14px] content-start stg">
+  <div class="gl p-[18px_22px] flex gap-[16px] items-center"><div class="ic s"><i data-lucide="map"></i></div><div><b class="text-[25px] block">보이는 것 1</b><span class="text-[22px] text-body">화면의 어느 부분인지</span></div></div>
+  <div class="gl p-[18px_22px] flex gap-[16px] items-center"><div class="ic s"><i data-lucide="circle-play"></i></div><div><b class="text-[25px] block">보이는 것 2</b><span class="text-[22px] text-body">화면의 어느 부분인지</span></div></div>
+  <div class="gl p-[18px_22px] flex gap-[16px] items-center"><div class="ic s"><i data-lucide="chart-column"></i></div><div><b class="text-[25px] block">보이는 것 3</b><span class="text-[22px] text-body">화면의 어느 부분인지</span></div></div>
+  <div class="gl p-[18px_22px] flex gap-[16px] items-center"><div class="ic s"><i data-lucide="users"></i></div><div><b class="text-[25px] block">보이는 것 4</b><span class="text-[22px] text-body">화면의 어느 부분인지</span></div></div>
+ </div>
+</div>
+<aside class="nt">화면은 실제 캡처를 쓴다. 시연용 값이 섞여 있으면 노트에 적어 두고 질문이 나오면 그대로 답한다.</aside>
+</section>
+
+<!-- 표와 상태 표시 + 가로 막대 -->
+<section class="slide" id="table" data-y="body" data-t="표와 상태" data-bg="5">
+<p class="eb">표와 상태</p>
+<h2 class="t">항목마다 <span class="hl">어디까지 됐는지</span></h2>
+<div class="grow grid grid-cols-[1.15fr_1fr] gap-[36px] mt-[18px] items-start">
+ <div class="gl p-[6px_12px]"><table class="tb">
+  <tr><th>번호</th><th>항목</th><th>상태</th></tr>
+  <tr><td>A-01</td><td>첫째 항목</td><td><span class="st ok">완료</span></td></tr>
+  <tr><td>A-02</td><td>둘째 항목</td><td><span class="st ok">완료</span></td></tr>
+  <tr><td>A-03</td><td>셋째 항목</td><td><span class="st">진행 중</span></td></tr>
+  <tr><td>A-04</td><td>넷째 항목</td><td><span class="st doc">문서로 제출</span></td></tr>
+  <tr><td>A-05</td><td>다섯째 항목</td><td><span class="st no">다음 단계</span></td></tr>
+ </table></div>
+ <div class="gl p-[30px_34px]" data-b="1">
+  <div class="flex items-center gap-[14px] mb-[16px]"><div class="ic ac s"><i data-lucide="message-square-warning"></i></div><div class="text-[26px] font-bold">조사 결과 · 가로 막대</div></div>
+  <div class="grid grid-cols-[200px_1fr_110px] items-center gap-[16px] my-[14px] text-[25px] text-body"><span>첫째 응답</span><i class="bar-i ac" style="width:100%"></i><b class="text-right text-[34px] text-accent">42.1%</b></div>
+  <div class="grid grid-cols-[200px_1fr_110px] items-center gap-[16px] my-[14px] text-[25px] text-body"><span>둘째 응답</span><i class="bar-i ac" style="width:86.9%"></i><b class="text-right text-[34px] text-accent">36.6%</b></div>
+  <p class="k mt-[18px] mb-0">가장 큰 값을 100%로 두고 나머지를 비율로 줄인다</p>
+ </div>
+</div>
+<p class="src">근거: 표와 조사의 출처</p>
+<aside class="nt">표는 여섯 줄 안쪽으로 쓴다. 더 길면 장을 나누거나 두 표로 가른다.
+(다음) 오른쪽 조사 결과.</aside>
+</section>
+
+<!-- 하지 않는 것: 지운 말 + 대신 할 말 -->
+<section class="slide" id="donts" data-y="body" data-t="하지 않는 말" data-bg="0">
+<p class="eb">하지 않는 말</p>
+<h2 class="t">나오기 쉽지만 <span class="hl">쓰지 않는</span> 말</h2>
+<div class="grow grid grid-cols-2 gap-[22px] mt-[14px] stg content-center">
+ <div class="gl dont"><div class="x"><i data-lucide="ban"></i></div><div><s>"쓰지 않을 말 1"</s><p>왜 쓰지 않는지. <b>대신 이렇게</b> 말한다.</p></div></div>
+ <div class="gl dont"><div class="x"><i data-lucide="ban"></i></div><div><s>"쓰지 않을 말 2"</s><p>왜 쓰지 않는지. <b>대신 이렇게</b> 말한다.</p></div></div>
+ <div class="gl dont"><div class="x"><i data-lucide="ban"></i></div><div><s>"쓰지 않을 말 3"</s><p>왜 쓰지 않는지. <b>대신 이렇게</b> 말한다.</p></div></div>
+ <div class="gl dont"><div class="x"><i data-lucide="ban"></i></div><div><s>"쓰지 않을 말 4"</s><p>왜 쓰지 않는지. <b>대신 이렇게</b> 말한다.</p></div></div>
+</div>
+<aside class="nt">지운 말마다 대신 할 말을 붙인다. 금지만 늘어놓지 않는다.</aside>
+</section>
+
+<section class="slide div brandbg" id="div2" data-t="다음 할 일" data-tr="beam" data-bg="3">
+<div class="sheet glowsheet"></div>
+<div class="num">PART 2</div>
+<h1 class="rise">다음 할 일</h1>
+<p class="lede rise">몇 가지만 기억하면 된다</p>
+<aside class="nt">마무리로 넘어간다.</aside>
+</section>
+
+<!-- 번호 붙은 원칙: 한 줄씩 넘기며 -->
+<section class="slide" id="rules" data-y="next" data-t="원칙" data-bg="4">
+<p class="eb">기억할 것</p>
+<h2 class="t">다섯 가지</h2>
+<div class="grow grid gap-[16px] mt-[8px] content-center">
+ <div class="gl rule" data-b="0"><div class="n">1</div><div><h3>첫째 원칙</h3><p>한 문장으로 풀어 쓴다.</p></div><div class="ic ml-auto"><i data-lucide="presentation"></i></div></div>
+ <div class="gl rule" data-b="1"><div class="n">2</div><div><h3>둘째 원칙</h3><p>한 문장으로 풀어 쓴다.</p></div><div class="ic ml-auto"><i data-lucide="wallet"></i></div></div>
+ <div class="gl rule" data-b="2"><div class="n">3</div><div><h3>셋째 원칙</h3><p>한 문장으로 풀어 쓴다.</p></div><div class="ic ml-auto"><i data-lucide="mic-off"></i></div></div>
+ <div class="gl rule" data-b="3"><div class="n">4</div><div><h3>넷째 원칙</h3><p>한 문장으로 풀어 쓴다.</p></div><div class="ic ml-auto"><i data-lucide="stethoscope"></i></div></div>
+ <div class="gl rule" data-b="4"><div class="n">5</div><div><h3>다섯째 원칙</h3><p>한 문장으로 풀어 쓴다.</p></div><div class="ic ml-auto"><i data-lucide="forward"></i></div></div>
+</div>
+<aside class="nt">하나씩 넘기며 말한다.</aside>
+</section>
+
+<!-- 목록 + 큰 인용 -->
+<section class="slide" id="handoff" data-y="next" data-t="목록과 인용" data-bg="5">
+<p class="eb">넘길 것</p>
+<h2 class="t">이런 것은 <span class="hl">그 자리에서 정하지 않고</span> 넘긴다</h2>
+<div class="grow grid grid-cols-[1.15fr_1fr] gap-[40px] mt-[18px] items-center">
+ <div class="grid gap-[16px] stg">
+  <div class="gl p-[22px_28px] flex items-center gap-[20px]"><div class="ic s"><i data-lucide="receipt"></i></div><b class="text-[28px]">넘길 것 1</b></div>
+  <div class="gl p-[22px_28px] flex items-center gap-[20px]"><div class="ic s"><i data-lucide="shield-check"></i></div><b class="text-[28px]">넘길 것 2</b></div>
+  <div class="gl p-[22px_28px] flex items-center gap-[20px]"><div class="ic s"><i data-lucide="plug"></i></div><b class="text-[28px]">넘길 것 3</b></div>
+  <div class="gl p-[22px_28px] flex items-center gap-[20px]"><div class="ic s"><i data-lucide="scale"></i></div><b class="text-[28px]">넘길 것 4</b></div>
+ </div>
+ <div class="gl dk p-[56px_52px]" data-b="1"><div class="text-[24px] font-bold text-tint mb-[18px]">이렇게 말한다</div><div class="say-big">"확인해서<br>알려드리겠습니다"</div><p class="text-[26px] text-white/75 mt-[26px] mb-0 leading-[1.5]">인용 아래에 덧붙이는 설명 한두 문장.</p></div>
+</div>
+<aside class="nt">왼쪽 목록을 읽고,
+(다음) 오른쪽의 한 문장으로 맺는다.</aside>
+</section>
+
+<!-- 맺음: 표지와 같은 그림으로 닫는다 -->
+<section class="slide div cover" id="end" style="padding-bottom:250px" data-t="맺음" data-tr="iris" data-bg="0">
+<div class="art" data-art="dotwave" data-hot="5"></div>
+<p class="text-[28px] font-bold text-tint m-0 mb-[28px]">덱 제목</p>
+<h1 class="rise" style="font-size:96px;line-height:1.18;letter-spacing:-.045em;margin:0 0 40px">가져갈 한 문장을<br>두 줄로</h1>
+<p class="text-[30px] text-white/80 m-0 mb-[56px] leading-[1.5]">그 문장을 받치는 한 줄</p>
+<p class="text-[34px] font-bold m-0">감사합니다 <span class="text-white/50 font-normal mx-[10px]">·</span> 질의응답</p>
+<div class="absolute left-[120px] bottom-[110px] flex items-center gap-[26px]"><img src="img/logo.svg" alt="회사 이름" class="h-[40px] logo-w"><span class="text-[24px] text-white/70">회사 이름 · 연락처</span></div>
+<aside class="nt">한 문장으로 정리하고 질문을 받는다.</aside>
+</section>
