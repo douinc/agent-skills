@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="generator" content="html-deck">
+<style>{{FONT_CSS}}</style>
+<style>
+{{THEME_CSS}}
+{{BASE_CSS}}
+{{CUSTOM_CSS}}
+</style>
+<script>{{TAILWIND}}</script>
+<script>
+tailwind.config={{TW_CONFIG}}
+</script>
+</head>
+<body>
+<div id="deck">
+<div id="bg"><i class="b b0"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i></div>
+<div id="stage">
+
+{{SLIDES}}
+
+<div id="beam"></div><div id="ring"></div>
+<div id="hud"><div class="hd"><span class="ttl">{{HUD_TITLE}}</span><span class="sec"><i class="sw"></i><span></span></span></div><div class="ft"><span>{{HUD_FOOT}}</span><span class="pg"></span></div><div class="pr"></div></div>
+</div>
+</div>
+
+<div id="ui">
+ <div class="notes" hidden><p></p><div class="meta"></div></div>
+ <div class="over" hidden></div>
+ <div class="help" hidden><b>→ · Space · 클릭</b><span>다음</span><b>←</b><span>이전</span><b>N</b><span>발표자 노트</span><b>G</b><span>전체 장 보기</span><b>F</b><span>전체 화면</span><b>Home · End</b><span>처음 · 끝</span></div>
+ <div class="toast">N 발표자 노트 · G 전체 장 · ? 도움말</div>
+</div>
+
+<script type="application/json" id="deck-data">{{DECK_DATA}}</script>
+{{BLOBS}}
+<script>{{LUCIDE}}</script>
+<script>
+{{CUSTOM_JS}}
+</script>
+<script>
+{{RUNTIME}}
+</script>
+</body>
+</html>

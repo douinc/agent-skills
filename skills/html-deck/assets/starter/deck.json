@@ -1,0 +1,16 @@
+{
+  "title": "덱 제목",
+  "description": "누구에게 무엇을 말하는 덱인지 한두 문장. 문서 설명과 검색에 쓰인다.",
+  "lang": "ko",
+  "hud": {
+    "title": "덱 제목 · 부제",
+    "footer": "받는 곳 · 주식회사 도우 · 2026. 1. 1."
+  },
+  "sections": {
+    "in": "개요",
+    "body": "본론",
+    "next": "다음 할 일"
+  },
+  "theme": "dou",
+  "out": "deck.html"
+}
