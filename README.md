@@ -106,6 +106,7 @@ cp -R skills/* ~/.agents/skills/
 | [graph-engineering](./skills/graph-engineering/) | 여러 컴포넌트에 걸친 변경의 의존성·제약·근거를 표준 지식 맵으로 정리하고 안정적인 프로젝트 지식만 갱신 | `npx skills add douinc/agent-skills@graph-engineering` |
 | [loop-engineering](./skills/loop-engineering/) | 다단계 작업을 `plan → act → verify → decide` 반복으로 실행하고 완료·차단·사용자 결정 조건을 명확히 관리 | `npx skills add douinc/agent-skills@loop-engineering` |
 | [token-audit](./skills/token-audit/) | Claude Code·Codex 프로젝트 설정(CLAUDE.md, AGENTS.md, MCP, 서브에이전트, 모델)을 근거 기반 체크리스트로 점검하고 사용자 승인 후 토큰 낭비를 수정 | `npx skills add douinc/agent-skills@token-audit` |
+| [skill-guard](./skills/skill-guard/) | NVIDIA SkillSpector로 외부 스킬 설치 전 보안 위협을 검사(하이브리드 정적+LLM)하고, 자체 제작·수정 스킬을 표준 게이트(`CRITICAL`/`HIGH`·점수 50 초과 차단)로 검증. 글로벌 설치(`-g`) 시 `find-skills`·설치·스킬 제작 흐름에 자동 연동 | `npx skills add douinc/agent-skills@skill-guard -g` |
 
 `graph-engineering`과 `loop-engineering`은 함께 설치하는 구성을 권장합니다. `loop-engineering`은 교차 컴포넌트 작업에서 `graph-engineering`을 함께 사용하지만, 두 스킬은 각각 독립적으로 설치하고 사용할 수도 있습니다.
 
@@ -121,7 +122,6 @@ npx skills add douinc/agent-skills \
 
 | 스킬 | 설명 | 설치 |
 | ---- | ---- | ---- |
-| [writing-project-readme](./skills/writing-project-readme/) | 명시적으로 호출했을 때만 동작하는 커맨드형 스킬. 비개발자(PM/디자인/운영)도 읽을 수 있는 종합 README를 처음부터 다시 작성 | `npx skills add douinc/agent-skills@writing-project-readme` |
 | [release-showcase](./skills/release-showcase/) | 릴리스 태그 사이의 변경을 이전·이후 스크린샷, 클릭 흐름 녹화 영상, 비교·단계·탭·흐름도 컴포넌트로 보여 주는 파일 하나짜리 HTML 릴리스 문서. 초안·재료 묶음(`init`), 글·자료 기계 검사(`check`), 태그 시점 코드 녹화(`build --record`), 데스크톱·모바일 폭 검수(`verify`) | `npx skills add douinc/agent-skills@release-showcase` |
 | [release-notes](./skills/release-notes/) | 정식 릴리스 태그 사이의 변경을 PR 본문까지 읽어 사용자가 겪는 변화 단위의 고정 양식 릴리스 노트로 쓰고 GitHub Release 본문에 올림. 재료·뼈대(`init`, 태그 전에는 `--at`), 병합 줄·빠진 PR·범위 밖 PR·복사된 노트 기계 검사(`check`), 본문 교체(`publish`), 쇼케이스 링크(`link`), 지난 릴리스 점검(`audit`), 테스트 채널 노트의 버전별 칸 검사(`check-test`). `release-showcase`와 같은 설정 파일을 쓰고 끝에서 쇼케이스로 넘김 | `npx skills add douinc/agent-skills@release-notes` |
 | [recording-share-html](./skills/recording-share-html/) | 회의·미팅 녹음의 STT 전사를 핵심·결정·할 일·숫자·상대 반응과 원문 전사 탭(찾기·화자 거르기)이 있는 파일 하나짜리 HTML 회의록으로 정리. 정리 지시문(`prompt.md`)·스키마·표준 라이브러리 렌더러(`render.py`) 포함 | `npx skills add douinc/agent-skills@recording-share-html` |
@@ -133,7 +133,11 @@ npx skills add douinc/agent-skills \
 
 1. `template/SKILL.md`를 참고하여 새 스킬을 만듭니다
 2. `skills/<skill-name>/SKILL.md` 경로에 파일을 생성합니다
-3. PR을 올려주세요
+3. PR을 올리기 전에 SkillSpector 정적 보안 검사를 통과하는지 확인합니다 (`CRITICAL`/`HIGH` 또는 위험 점수 50 초과 시 CI에서 차단됩니다):
+   ```bash
+   python3 skills/skill-guard/scripts/guard.py check-local skills/<skill-name>
+   ```
+4. PR을 올려주세요 (변경된 스킬에 대해 `.github/workflows/skillspector.yml`이 자동 실행됩니다)
 
 ### SKILL.md 기본 구조
 
