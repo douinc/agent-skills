@@ -32,6 +32,7 @@ import html
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import socket
@@ -328,6 +329,17 @@ def wait_http(url: str, timeout: float = 90) -> None:
     raise SystemExit(f"{url}이 {timeout:.0f}초 안에 뜨지 않았어요")
 
 
+def _split_cmd(value: str | list[str], *, label: str) -> list[str]:
+    """설정 명령(문자열 또는 인자 배열)을 셸 없이 실행할 argv 목록으로 변환한다."""
+    if isinstance(value, list):
+        argv = [str(part) for part in value if str(part)]
+    else:
+        argv = shlex.split(str(value))
+    if not argv:
+        raise SystemExit(f"설정 record.{label} 명령이 비어 있어요")
+    return argv
+
+
 def record_clips(cfg: Config, app: App, story_dir: Path, tag: str) -> None:
     """태그 시점 코드를 임시 worktree로 꺼내 띄우고 clips.json의 흐름을 녹화한다."""
     spec = story_dir / "clips.json"
@@ -345,10 +357,14 @@ def record_clips(cfg: Config, app: App, story_dir: Path, tag: str) -> None:
     try:
         cwd = worktree / rec.get("cwd", "")
         if rec.get("install"):
-            subprocess.run(rec["install"], shell=True, cwd=cwd, check=True)
+            subprocess.run(_split_cmd(rec["install"], label="install"), cwd=cwd, check=True)
         port = free_port()
-        server = subprocess.Popen(rec["serve"].replace("{port}", str(port)), shell=True, cwd=cwd,
-                                  start_new_session=True)
+        serve_raw = rec["serve"]
+        if isinstance(serve_raw, list):
+            serve_cmd = _split_cmd([str(p).replace("{port}", str(port)) for p in serve_raw], label="serve")
+        else:
+            serve_cmd = _split_cmd(str(serve_raw).replace("{port}", str(port)), label="serve")
+        server = subprocess.Popen(serve_cmd, cwd=cwd, start_new_session=True)
         base = rec["url"].replace("{port}", str(port))
         wait_http(base)
         settings = {k: rec[k] for k in ("viewport", "scale", "ready", "browserArgs") if k in rec}

@@ -19,15 +19,6 @@
       ]
     },
     {
-      "name": "writing-project-readme",
-      "description": "Write or fully rewrite a project README that covers tech stack, architecture, features, and service description — readable by both non-engineers and developers",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/writing-project-readme"
-      ]
-    },
-    {
       "name": "onboarding-design",
       "description": "회원가입 플로우, 목표 선택 퀴즈, 권한 요청 화면, 페이월 등 사용자의 첫 번째 의미 있는 행동 이전 화면을 설계·검토할 때 사용",
       "source": "./",
@@ -133,6 +124,15 @@
       "strict": false,
       "skills": [
         "./skills/html-deck"
+      ]
+    },
+    {
+      "name": "skill-guard",
+      "description": "NVIDIA SkillSpector로 외부 에이전트 스킬을 설치하기 전에 보안 위협을 검사하고, 자체 제작·수정 중인 스킬의 보안 결함을 표준 게이트로 검증한다",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-guard"
       ]
     }
   ]

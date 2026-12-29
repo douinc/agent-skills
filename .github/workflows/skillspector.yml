@@ -1,0 +1,94 @@
+name: SkillSpector Security Gate
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/workflows/skillspector.yml"
+  workflow_dispatch:
+    inputs:
+      target_skill:
+        description: "단일 스킬 디렉터리 이름 (비워 두면 skills/ 전체 검사)"
+        required: false
+        default: ""
+      fail_on_block:
+        description: "BLOCK 판정 시 워크플로를 실패 처리할지 여부"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: SkillSpector Static Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install SkillSpector
+        run: |
+          uv tool install --python 3.13 skillspector
+          skillspector --version
+
+      - name: Run SkillSpector gate
+        id: gate
+        shell: bash
+        run: |
+          set +e
+          mkdir -p sarif-reports
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+            git fetch origin "${{ github.base_ref }}" --depth=1 || true
+            python3 skills/skill-guard/scripts/guard.py check-repo skills \
+              --skip-update \
+              --changed-only "$BASE_REF" \
+              --sarif-dir sarif-reports \
+              --markdown-out summary.md
+            EXIT_CODE=$?
+          elif [ -n "${{ inputs.target_skill }}" ]; then
+            TARGET="skills/${{ inputs.target_skill }}"
+            python3 skills/skill-guard/scripts/guard.py check-local "$TARGET" \
+              --skip-update \
+              --sarif "sarif-reports/${{ inputs.target_skill }}.sarif" | tee summary.md
+            EXIT_CODE=${PIPESTATUS[0]}
+          else
+            python3 skills/skill-guard/scripts/guard.py check-repo skills \
+              --skip-update \
+              --sarif-dir sarif-reports \
+              --markdown-out summary.md
+            EXIT_CODE=$?
+          fi
+
+          if [ -f summary.md ]; then
+            cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          # Exit code 2 = BLOCK (CRITICAL/HIGH or score > 50 or scan error)
+          # Exit code 1 = WARN (MEDIUM/LOW only, allowed with review)
+          if [ "$EXIT_CODE" -eq 2 ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.fail_on_block }}" = "false" ]; then
+              echo "::warning::SkillSpector reported BLOCK findings (fail_on_block=false)"
+              exit 0
+            fi
+            echo "::error::SkillSpector blocked merge due to CRITICAL/HIGH findings or risk score > 50."
+            exit 1
+          fi
+          exit 0
+
+      - name: Upload SARIF reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillspector-sarif-reports
+          path: sarif-reports/*.sarif
+          if-no-files-found: ignore
