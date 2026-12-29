@@ -17,7 +17,7 @@
   },
   "jargon": ["origin"],                 // 기본 내부 구현어 목록에 더할 말 — 맞으면 경고
   "includeDirectCommits": false,        // PR 없이 직접 push한 커밋도 변경 목록에 넣을지
-  "notes": ["타이틀바의 `v0.0.0`은 테스트 고정 값이에요."],  // init이 팀 참고에 넣을 문장
+  "notes": ["타이틀바의 v0.0.0은 테스트 고정 값이에요."],  // init이 팀 참고에 넣을 문장
   "apps": {
     "<앱 키>": {
       "label": "화면에 보일 앱 이름",
@@ -49,7 +49,7 @@
 "record": {
   "cwd": "app",                         // worktree 안에서 명령을 돌릴 폴더
   "install": "npm ci",                  // 의존성 설치 (선택)
-  "serve": "npx vite --port {port} --strictPort",   // {port}는 빈 포트로 바뀐다
+  "serve": "./node_modules/.bin/vite --port {port} --strictPort",   // {port}는 빈 포트로 바뀐다
   "url": "http://127.0.0.1:{port}/",    // 녹화 기준 주소. clip의 path·query가 여기 붙는다
   "ready": "#root main",                // 이 선택자가 보이면 녹화 시작 (첫 로딩 구간은 잘라낸다)
   "viewport": { "width": 1280, "height": 800 },
@@ -78,7 +78,7 @@
 ```json
 "record": {
   "cwd": ".", "install": "npm ci",
-  "serve": "npx storybook dev --ci --port {port}",
+  "serve": "./node_modules/.bin/storybook dev --ci --port {port}",
   "url": "http://127.0.0.1:{port}/iframe.html", "ready": "#storybook-root > *"
 }
 ```

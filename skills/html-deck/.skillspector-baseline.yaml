@@ -1,0 +1,9 @@
+# SkillSpector audited baseline for html-deck
+# Only suppresses reviewed parser-limit false positives; any NEW findings will still be flagged.
+version: 2
+
+rules:
+  - id: "AE1"
+    path: "SKILL.md"
+    message: "*assets/deck.js*"
+    reason: "Reviewed: assets/deck.js is a client-side browser script using standard ES6 template literals for SVG/Canvas rendering, which hits SkillSpector's bounded shell-command parser limit (static_parse_limit)."

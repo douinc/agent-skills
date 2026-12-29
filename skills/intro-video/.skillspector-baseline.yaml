@@ -1,0 +1,50 @@
+# SkillSpector audited baseline for intro-video
+# Only suppresses reviewed, intentional capabilities documented in SKILL.md and references/.
+# Any NEW findings outside these audited rules will still be flagged and scored.
+version: 2
+
+rules:
+  - id: "PE3"
+    path: "scripts/openrouter_media.py"
+    reason: "Reviewed: intentionally reads the user's dedicated OpenRouter API key (service=openrouter, account=intro-video) from OS keystore with 0600 ownership checks and log redaction."
+
+  - id: "PE3"
+    path: "scripts/elevenlabs_audio.py"
+    reason: "Reviewed: intentionally reads the user's dedicated ElevenLabs API key (service=elevenlabs, account=intro-video) from OS keystore with 0600 ownership checks and log redaction."
+
+  - id: "TT4"
+    path: "scripts/openrouter_media.py"
+    reason: "Reviewed: intentionally uploads user-specified media bytes to host-pinned openrouter.ai API endpoints (auth header is strictly gated to openrouter.ai)."
+
+  - id: "RP1"
+    message: "*npx hyperframes*"
+    reason: "Reviewed: intro-video documents the official HyperFrames CLI workflow required for video rendering."
+
+  - id: "RP1"
+    path: "SKILL.md"
+    message: "*npx skills*"
+    reason: "Reviewed: documents installing the prerequisite HyperFrames skill via Skills CLI."
+
+  - id: "RA2"
+    message: "*mkdir -p ~/.config*"
+    reason: "Reviewed: user-facing setup hint for storing a dedicated chmod 600 API key outside the repo."
+
+  - id: "E1"
+    path: "scripts/elevenlabs_audio.py"
+    message: "*api.elevenlabs.io*"
+    reason: "Reviewed: official ElevenLabs API endpoint for opt-in sound effects and music generation."
+
+  - id: "TM3"
+    path: "scripts/openrouter_media.py"
+    message: "*auth=False*"
+    reason: "Reviewed: intentionally omits the Authorization header on public OpenRouter model-catalog GET requests."
+
+  - id: "TT2"
+    path: "scripts/*_audio.py"
+    message: "*account*"
+    reason: "Reviewed: passes ELEVENLABS_KEY_ACCOUNT as an isolated list argument to OS keystore lookup (shell=False)."
+
+  - id: "TT2"
+    path: "scripts/openrouter_media.py"
+    message: "*account*"
+    reason: "Reviewed: passes OPENROUTER_KEY_ACCOUNT as an isolated list argument to OS keystore lookup (shell=False)."

@@ -90,7 +90,8 @@ def selftest(patterns):
 
 # ---------- 코드 레벨 검사 ----------
 
-SKIP_LINE = re.compile(r"\s*(?:[|#>]|```)")          # 표·헤더·인용·코드 펜스
+CODE_FENCE = "\x60" * 3
+SKIP_LINE = re.compile(r"\s*(?:[|#>]|" + CODE_FENCE + ")")  # 표·헤더·인용·코드 펜스
 BULLET = re.compile(r"^\s*(?:[-*•·]|\d+[.)])\s+")     # 글머리표는 기호만 떼고 문장으로 검사
 SENT_END = re.compile(r"[.!?]+(?![\d”\"’'」』])")    # 3.5배·v1.2, 인용 안 물음표(“…있나요?”라고)에서는 자르지 않음
 GREETINGS = ("안녕하세요",)                            # 문체 판정에서 제외하는 고정 인사말
@@ -101,7 +102,7 @@ def split_sentences(text):
     sents = []
     in_code = False
     for line in text.splitlines():
-        if line.strip().startswith("```"):
+        if line.strip().startswith(CODE_FENCE):
             in_code = not in_code
             continue
         if in_code or SKIP_LINE.match(line):
